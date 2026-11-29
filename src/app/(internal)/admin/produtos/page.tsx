@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
+import { Copy, FileSpreadsheet } from 'lucide-react'
+import { ActionMenu } from '@/components/admin/ActionMenu'
 import { AdminHeading, Td, Th, TableWrap } from '@/components/admin/AdminUI'
 import { StockHistoryDialog } from '@/components/admin/StockHistoryDialog'
 import { Button } from '@/components/ui/Button'
@@ -101,6 +103,16 @@ export default function AdminProductsPage() {
     }
   }
 
+  const copyQuantities = () => {
+    const text = filtered
+      .map((product) => `${product.name}: ${product.amount ?? 0}`)
+      .join('\n')
+    navigator.clipboard.writeText(text).then(
+      () => toast.success('Quantidades copiadas'),
+      () => toast.error('Não foi possível copiar'),
+    )
+  }
+
   const patch = (id: string, changes: Partial<ProductItem>) =>
     setProducts((current) =>
       (current ?? []).map((product) =>
@@ -127,13 +139,23 @@ export default function AdminProductsPage() {
         description="Tirar a disponibilidade impede novos pedidos do produto, mas ele continua visível no site. A quantidade desce sozinha quando um pedido avisa a retirada de produtos (e volta numa devolução); o histórico de cada produto fica em “Histórico”."
         actions={
           <>
-            <Button
-              variant="outline"
-              onClick={exportToExcel}
-              disabled={exporting || filtered.length === 0}
-            >
-              {exporting ? 'Exportando…' : 'Exportar para Excel'}
-            </Button>
+            <ActionMenu
+              variant="button"
+              items={[
+                {
+                  label: exporting ? 'Exportando…' : 'Exportar para Excel',
+                  icon: <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />,
+                  onSelect: exportToExcel,
+                  disabled: exporting || filtered.length === 0,
+                },
+                {
+                  label: 'Copiar quantidades',
+                  icon: <Copy className="h-4 w-4" aria-hidden="true" />,
+                  onSelect: copyQuantities,
+                  disabled: filtered.length === 0,
+                },
+              ]}
+            />
             <Select
               aria-label="Filtrar por categoria"
               value={type}
