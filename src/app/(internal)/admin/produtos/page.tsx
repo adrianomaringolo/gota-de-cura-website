@@ -20,6 +20,15 @@ import { StockService } from '@/services/stock'
 
 type StockMovementEntry = StockMovement & { productId: string }
 
+const DAY_MS = 24 * 60 * 60 * 1000
+
+const RANGE_OPTIONS = [
+  { value: '7', label: 'Últimos 7 dias' },
+  { value: '15', label: 'Últimos 15 dias' },
+  { value: '30', label: 'Últimos 30 dias' },
+  { value: '90', label: 'Últimos 90 dias' },
+]
+
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<ProductItem[] | null>(null)
   const [type, setType] = useState('all')
@@ -28,14 +37,22 @@ export default function AdminProductsPage() {
   const [historyOf, setHistoryOf] = useState<ProductItem | null>(null)
   const [history, setHistory] = useState<StockMovementEntry[] | null>(null)
   const [tab, setTab] = useState('produtos')
+  const [rangeDays, setRangeDays] = useState('30')
 
   const load = async () => setProducts(await ProductsService.getProducts())
-  const loadHistory = async () => setHistory(await StockService.getAllHistory())
+  const loadHistory = async (days: string) => {
+    setHistory(null)
+    const since = new Date(Date.now() - Number(days) * DAY_MS)
+    setHistory(await StockService.getAllHistory(since))
+  }
 
   useEffect(() => {
     void load()
-    void loadHistory()
   }, [])
+
+  useEffect(() => {
+    void loadHistory(rangeDays)
+  }, [rangeDays])
 
   const productName = (productId: string) =>
     products?.find((product) => product.id === productId)?.name ?? productId
@@ -191,7 +208,7 @@ export default function AdminProductsPage() {
         title="Disponibilidade e estoque"
         description="Tirar a disponibilidade impede novos pedidos do produto, mas ele continua visível no site. A quantidade desce sozinha quando um pedido avisa a retirada de produtos (e volta numa devolução); o histórico de cada produto fica em “Histórico”."
         actions={
-          tab === 'produtos' && (
+          tab === 'produtos' ? (
             <>
               <ActionMenu
                 variant="button"
@@ -224,6 +241,19 @@ export default function AdminProductsPage() {
                 ))}
               </Select>
             </>
+          ) : (
+            <Select
+              aria-label="Filtrar por período"
+              value={rangeDays}
+              onChange={(event) => setRangeDays(event.target.value)}
+              className="w-56"
+            >
+              {RANGE_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </Select>
           )
         }
       />

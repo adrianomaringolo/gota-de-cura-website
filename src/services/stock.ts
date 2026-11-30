@@ -8,6 +8,7 @@ import {
   orderBy,
   query,
   runTransaction,
+  where,
 } from 'firebase/firestore'
 import { db } from '@/lib/firebase'
 import type { Order, StockLine, StockMovement } from '@/lib/types'
@@ -59,11 +60,15 @@ export const StockService = {
     }))
   },
 
-  /** Every product's recent movements, newest first, for the "Histórico" tab. */
-  async getAllHistory(count = 200): Promise<(StockMovement & { productId: string })[]> {
+  /** Every product's movements since `since`, newest first, for the "Histórico" tab. */
+  async getAllHistory(
+    since: Date,
+    count = 500,
+  ): Promise<(StockMovement & { productId: string })[]> {
     const snapshot = await getDocs(
       query(
         collectionGroup(db, 'stockMovements'),
+        where('createdAt', '>=', since.toISOString()),
         orderBy('createdAt', 'desc'),
         limit(count),
       ),
