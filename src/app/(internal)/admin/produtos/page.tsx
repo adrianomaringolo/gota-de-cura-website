@@ -47,8 +47,7 @@ export default function AdminProductsPage() {
    * One card per order+kind+instant: the lines a `StockService.move` call
    * wrote together (e.g. a withdrawal with three products) share the same
    * order, type and timestamp, so that triple groups them back into one.
-   * `history` arrives newest first, and `Map` keeps first-seen order, so the
-   * groups stay newest first too.
+   * Sorted newest first, independent of `history`'s own order.
    */
   const historyGroups = useMemo(() => {
     if (!history) return null
@@ -79,7 +78,7 @@ export default function AdminProductsPage() {
         })
       }
     }
-    return [...groups.values()]
+    return [...groups.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   }, [history])
 
   const filtered = useMemo(
@@ -335,7 +334,7 @@ export default function AdminProductsPage() {
           ) : historyGroups.length === 0 ? (
             <EmptyState title="Nenhuma retirada ou devolução registrada" />
           ) : (
-            <div className="space-y-3">
+            <div className="grid gap-3 lg:grid-cols-2">
               {historyGroups.map((group) => (
                 <Panel key={group.key} className="p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
