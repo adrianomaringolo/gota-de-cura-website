@@ -1,19 +1,24 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
 import { Copy, FileSpreadsheet } from 'lucide-react'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'buildgrid-ui'
 import { ActionMenu } from '@/components/admin/ActionMenu'
-import { AdminHeading, Td, Th, TableWrap } from '@/components/admin/AdminUI'
+import { AdminHeading, Panel, Td, Th, TableWrap } from '@/components/admin/AdminUI'
 import { StockHistoryDialog } from '@/components/admin/StockHistoryDialog'
 import { Button } from '@/components/ui/Button'
 import { Select } from '@/components/ui/Field'
 import { Badge, EmptyState, LoadingRows } from '@/components/ui/Feedback'
-import { formatCurrency } from '@/lib/format'
+import { formatCurrency, formatDateAndTime, formatTimeAgo } from '@/lib/format'
 import { productTypes } from '@/lib/product-types'
-import type { ProductItem } from '@/lib/types'
+import type { ProductItem, StockMovement } from '@/lib/types'
 import { ProductsService } from '@/services/products'
+import { StockService } from '@/services/stock'
+
+type StockMovementEntry = StockMovement & { productId: string }
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<ProductItem[] | null>(null)
@@ -21,12 +26,22 @@ export default function AdminProductsPage() {
   const [exporting, setExporting] = useState(false)
   const [savingId, setSavingId] = useState<string | null>(null)
   const [historyOf, setHistoryOf] = useState<ProductItem | null>(null)
+  const [history, setHistory] = useState<StockMovementEntry[] | null>(null)
+  const [tab, setTab] = useState('produtos')
 
   const load = async () => setProducts(await ProductsService.getProducts())
+  const loadHistory = async () => setHistory(await StockService.getAllHistory())
 
   useEffect(() => {
     void load()
+    void loadHistory()
   }, [])
+
+  const productName = (productId: string) =>
+    products?.find((product) => product.id === productId)?.name ?? productId
+
+  const lastUpdateTag =
+    history && history.length > 0 ? formatTimeAgo(new Date(history[0].createdAt)) : null
 
   const filtered = useMemo(
     () =>
@@ -138,125 +153,186 @@ export default function AdminProductsPage() {
         title="Disponibilidade e estoque"
         description="Tirar a disponibilidade impede novos pedidos do produto, mas ele continua visível no site. A quantidade desce sozinha quando um pedido avisa a retirada de produtos (e volta numa devolução); o histórico de cada produto fica em “Histórico”."
         actions={
-          <>
-            <ActionMenu
-              variant="button"
-              items={[
-                {
-                  label: exporting ? 'Exportando…' : 'Exportar para Excel',
-                  icon: <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />,
-                  onSelect: exportToExcel,
-                  disabled: exporting || filtered.length === 0,
-                },
-                {
-                  label: 'Copiar quantidades',
-                  icon: <Copy className="h-4 w-4" aria-hidden="true" />,
-                  onSelect: copyQuantities,
-                  disabled: filtered.length === 0,
-                },
-              ]}
-            />
-            <Select
-              aria-label="Filtrar por categoria"
-              value={type}
-              onChange={(event) => setType(event.target.value)}
-              className="w-72"
-            >
-              <option value="all">Todas as categorias</option>
-              {productTypes.map((productType) => (
-                <option key={productType.id} value={productType.type}>
-                  {productType.type}
-                </option>
-              ))}
-            </Select>
-          </>
+          tab === 'produtos' && (
+            <>
+              <ActionMenu
+                variant="button"
+                items={[
+                  {
+                    label: exporting ? 'Exportando…' : 'Exportar para Excel',
+                    icon: <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />,
+                    onSelect: exportToExcel,
+                    disabled: exporting || filtered.length === 0,
+                  },
+                  {
+                    label: 'Copiar quantidades',
+                    icon: <Copy className="h-4 w-4" aria-hidden="true" />,
+                    onSelect: copyQuantities,
+                    disabled: filtered.length === 0,
+                  },
+                ]}
+              />
+              <Select
+                aria-label="Filtrar por categoria"
+                value={type}
+                onChange={(event) => setType(event.target.value)}
+                className="w-72"
+              >
+                <option value="all">Todas as categorias</option>
+                {productTypes.map((productType) => (
+                  <option key={productType.id} value={productType.type}>
+                    {productType.type}
+                  </option>
+                ))}
+              </Select>
+            </>
+          )
         }
       />
 
-      {products === null ? (
-        <LoadingRows rows={8} />
-      ) : filtered.length === 0 ? (
-        <EmptyState title="Nenhum produto nesta categoria" />
-      ) : (
-        <TableWrap>
-          <thead>
-            <tr>
-              <Th>Produto</Th>
-              <Th className="text-right">Preço</Th>
-              <Th>Quantidade</Th>
-              <Th>Disponibilidade</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((product) => (
-              <tr key={product.id}>
-                <Td>
-                  <span className="font-medium">{product.name}</span>
-                  <span className="block text-xs text-ink-muted">
-                    {product.type} · {product.id}
-                  </span>
-                </Td>
-                <Td className="text-right tabular-nums">
-                  {formatCurrency(product.price)}
-                </Td>
-                <Td>
-                  <div className="flex items-center gap-2">
-                    <label className="sr-only" htmlFor={`qty-${product.id}`}>
-                      Quantidade de {product.name}
-                    </label>
-                    <input
-                      id={`qty-${product.id}`}
-                      type="number"
-                      min={0}
-                      value={product.amount ?? 0}
-                      onChange={(event) =>
-                        patch(product.id, { amount: Number(event.target.value) })
-                      }
-                      className="w-20 rounded-lg border border-line bg-surface px-3 py-2 text-sm tabular-nums"
-                    />
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => save(product)}
-                      disabled={savingId === product.id}
-                    >
-                      Salvar
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => setHistoryOf(product)}
-                    >
-                      Histórico
-                    </Button>
+      <Tabs value={tab} onValueChange={setTab}>
+        <TabsList className="mb-6">
+          <TabsTrigger value="produtos">Produtos</TabsTrigger>
+          <TabsTrigger value="historico">
+            Histórico
+            {lastUpdateTag && (
+              <Badge tone="neutral" className="ml-2">
+                {lastUpdateTag}
+              </Badge>
+            )}
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="produtos">
+          {products === null ? (
+            <LoadingRows rows={8} />
+          ) : filtered.length === 0 ? (
+            <EmptyState title="Nenhum produto nesta categoria" />
+          ) : (
+            <TableWrap>
+              <thead>
+                <tr>
+                  <Th>Produto</Th>
+                  <Th className="text-right">Preço</Th>
+                  <Th>Quantidade</Th>
+                  <Th>Disponibilidade</Th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map((product) => (
+                  <tr key={product.id}>
+                    <Td>
+                      <span className="font-medium">{product.name}</span>
+                      <span className="block text-xs text-ink-muted">
+                        {product.type} · {product.id}
+                      </span>
+                    </Td>
+                    <Td className="text-right tabular-nums">
+                      {formatCurrency(product.price)}
+                    </Td>
+                    <Td>
+                      <div className="flex items-center gap-2">
+                        <label className="sr-only" htmlFor={`qty-${product.id}`}>
+                          Quantidade de {product.name}
+                        </label>
+                        <input
+                          id={`qty-${product.id}`}
+                          type="number"
+                          min={0}
+                          value={product.amount ?? 0}
+                          onChange={(event) =>
+                            patch(product.id, { amount: Number(event.target.value) })
+                          }
+                          className="w-20 rounded-lg border border-line bg-surface px-3 py-2 text-sm tabular-nums"
+                        />
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => save(product)}
+                          disabled={savingId === product.id}
+                        >
+                          Salvar
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setHistoryOf(product)}
+                        >
+                          Histórico
+                        </Button>
+                      </div>
+                    </Td>
+                    <Td>
+                      <div className="flex items-center gap-2">
+                        {product.available ? (
+                          <Badge tone="positive">Disponível</Badge>
+                        ) : (
+                          <Badge tone="warning">Esgotado</Badge>
+                        )}
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          disabled={savingId === product.id}
+                          onClick={() => {
+                            const next = { ...product, available: !product.available }
+                            patch(product.id, { available: next.available })
+                            void save(next)
+                          }}
+                        >
+                          {product.available ? 'Indisponibilizar' : 'Disponibilizar'}
+                        </Button>
+                      </div>
+                    </Td>
+                  </tr>
+                ))}
+              </tbody>
+            </TableWrap>
+          )}
+        </TabsContent>
+
+        <TabsContent value="historico">
+          {history === null ? (
+            <LoadingRows rows={5} />
+          ) : history.length === 0 ? (
+            <EmptyState title="Nenhuma retirada ou devolução registrada" />
+          ) : (
+            <div className="space-y-3">
+              {history.map((movement) => (
+                <Panel key={movement.id} className="p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <Badge
+                        tone={movement.type === 'withdrawal' ? 'warning' : 'positive'}
+                      >
+                        {movement.type === 'withdrawal' ? 'Retirada' : 'Devolução'}
+                      </Badge>
+                      <span className="font-medium text-ink">
+                        {productName(movement.productId)}
+                      </span>
+                    </div>
+                    <span className="font-semibold tabular-nums text-ink">
+                      {movement.type === 'withdrawal' ? '−' : '+'}
+                      {movement.quantity}
+                    </span>
                   </div>
-                </Td>
-                <Td>
-                  <div className="flex items-center gap-2">
-                    {product.available ? (
-                      <Badge tone="positive">Disponível</Badge>
-                    ) : (
-                      <Badge tone="warning">Esgotado</Badge>
-                    )}
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      disabled={savingId === product.id}
-                      onClick={() => {
-                        const next = { ...product, available: !product.available }
-                        patch(product.id, { available: next.available })
-                        void save(next)
-                      }}
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
+                    <span>Por {movement.userName}</span>
+                    <span className="tabular-nums">
+                      {formatDateAndTime(new Date(movement.createdAt))}
+                    </span>
+                    <Link
+                      href={`/admin/pedidos/${movement.orderNumber}`}
+                      className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
                     >
-                      {product.available ? 'Indisponibilizar' : 'Disponibilizar'}
-                    </Button>
+                      Pedido #{movement.orderNumber}
+                    </Link>
                   </div>
-                </Td>
-              </tr>
-            ))}
-          </tbody>
-        </TableWrap>
-      )}
+                </Panel>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+      </Tabs>
 
       <StockHistoryDialog product={historyOf} onClose={() => setHistoryOf(null)} />
     </>

@@ -1,8 +1,10 @@
 import {
   collection,
+  collectionGroup,
   doc,
   getDoc,
   getDocs,
+  limit,
   orderBy,
   query,
   runTransaction,
@@ -54,6 +56,22 @@ export const StockService = {
     return snapshot.docs.map((entry) => ({
       ...(entry.data() as StockMovement),
       id: entry.id,
+    }))
+  },
+
+  /** Every product's recent movements, newest first, for the "Histórico" tab. */
+  async getAllHistory(count = 200): Promise<(StockMovement & { productId: string })[]> {
+    const snapshot = await getDocs(
+      query(
+        collectionGroup(db, 'stockMovements'),
+        orderBy('createdAt', 'desc'),
+        limit(count),
+      ),
+    )
+    return snapshot.docs.map((entry) => ({
+      ...(entry.data() as StockMovement),
+      id: entry.id,
+      productId: entry.ref.parent.parent?.id ?? '',
     }))
   },
 

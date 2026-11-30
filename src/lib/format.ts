@@ -40,6 +40,18 @@ export const formatDateAndTime = (date: Date, locale = 'pt-BR'): string =>
       }).format(date)
     : ''
 
+/** "há 15 min", "há 2h", "há 3d" — a compact relative time for admin-only tags. */
+export const formatTimeAgo = (date: Date, now: Date = new Date()): string => {
+  if (!isValid(date)) return '—'
+  const minutes = Math.floor((now.getTime() - date.getTime()) / 60000)
+  if (minutes < 1) return 'agora'
+  if (minutes < 60) return `há ${minutes} min`
+  const hours = Math.floor(minutes / 60)
+  if (hours < 24) return `há ${hours}h`
+  const days = Math.floor(hours / 24)
+  return `há ${days}d`
+}
+
 export const formatMonthAndYear = (date: Date, locale = 'pt-BR'): string =>
   isValid(date)
     ? new Intl.DateTimeFormat(intlLocale(locale), {
