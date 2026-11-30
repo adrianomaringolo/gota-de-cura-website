@@ -50,9 +50,18 @@ export function OrderStockPanel({
 }) {
   const [kind, setKind] = useState<StockKind | null>(null)
   const outstanding = order.stockWithdrawn ?? []
-  const separated = order.status === ORDER_STATUS.SEPARADO
+  // From payment on (paid → finalized); not before, and not cancelled.
+  const canWithdraw = (
+    [
+      ORDER_STATUS.PAGO,
+      ORDER_STATUS.PREPARADO,
+      ORDER_STATUS.SEPARADO,
+      ORDER_STATUS.EM_FINALIZACAO,
+      ORDER_STATUS.FINALIZADO,
+    ] as string[]
+  ).includes(order.status)
 
-  if (!separated && outstanding.length === 0) return null
+  if (!canWithdraw && outstanding.length === 0) return null
 
   return (
     <Panel className="p-5">
@@ -72,12 +81,12 @@ export function OrderStockPanel({
         </div>
       ) : (
         <p className="mt-2 text-sm text-ink-soft">
-          Os produtos separados ainda não foram retirados do estoque.
+          Os produtos deste pedido ainda não foram retirados do estoque.
         </p>
       )}
 
       <div className="mt-4 flex flex-col gap-2">
-        {separated && (
+        {canWithdraw && (
           <Button
             onClick={() => setKind('withdrawal')}
             disabled={suggestedLines(order, 'withdrawal').length === 0}
