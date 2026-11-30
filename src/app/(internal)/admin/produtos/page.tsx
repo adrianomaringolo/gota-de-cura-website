@@ -43,6 +43,45 @@ export default function AdminProductsPage() {
   const lastUpdateTag =
     history && history.length > 0 ? formatTimeAgo(new Date(history[0].createdAt)) : null
 
+  /**
+   * One card per order+kind+instant: the lines a `StockService.move` call
+   * wrote together (e.g. a withdrawal with three products) share the same
+   * order, type and timestamp, so that triple groups them back into one.
+   * `history` arrives newest first, and `Map` keeps first-seen order, so the
+   * groups stay newest first too.
+   */
+  const historyGroups = useMemo(() => {
+    if (!history) return null
+    const groups = new Map<
+      string,
+      {
+        key: string
+        type: StockMovement['type']
+        userName: string
+        createdAt: string
+        orderNumber: number
+        lines: { productId: string; quantity: number }[]
+      }
+    >()
+    for (const movement of history) {
+      const key = `${movement.orderRef}-${movement.type}-${movement.createdAt}`
+      const line = { productId: movement.productId, quantity: movement.quantity }
+      const existing = groups.get(key)
+      if (existing) existing.lines.push(line)
+      else {
+        groups.set(key, {
+          key,
+          type: movement.type,
+          userName: movement.userName,
+          createdAt: movement.createdAt,
+          orderNumber: movement.orderNumber,
+          lines: [line],
+        })
+      }
+    }
+    return [...groups.values()]
+  }, [history])
+
   const filtered = useMemo(
     () =>
       (products ?? [])
@@ -291,42 +330,47 @@ export default function AdminProductsPage() {
         </TabsContent>
 
         <TabsContent value="historico">
-          {history === null ? (
+          {historyGroups === null ? (
             <LoadingRows rows={5} />
-          ) : history.length === 0 ? (
+          ) : historyGroups.length === 0 ? (
             <EmptyState title="Nenhuma retirada ou devolução registrada" />
           ) : (
             <div className="space-y-3">
-              {history.map((movement) => (
-                <Panel key={movement.id} className="p-4 sm:p-5">
+              {historyGroups.map((group) => (
+                <Panel key={group.key} className="p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <Badge
-                        tone={movement.type === 'withdrawal' ? 'warning' : 'positive'}
-                      >
-                        {movement.type === 'withdrawal' ? 'Retirada' : 'Devolução'}
+                      <Badge tone={group.type === 'withdrawal' ? 'warning' : 'positive'}>
+                        {group.type === 'withdrawal' ? 'Retirada' : 'Devolução'}
                       </Badge>
-                      <span className="font-medium text-ink">
-                        {productName(movement.productId)}
-                      </span>
+                      <span className="text-sm text-ink-soft">Por {group.userName}</span>
                     </div>
-                    <span className="font-semibold tabular-nums text-ink">
-                      {movement.type === 'withdrawal' ? '−' : '+'}
-                      {movement.quantity}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-3 text-sm">
+                      <span className="tabular-nums text-ink-soft">
+                        {formatDateAndTime(new Date(group.createdAt))}
+                      </span>
+                      <Link
+                        href={`/admin/pedidos/${group.orderNumber}`}
+                        className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
+                      >
+                        Pedido #{group.orderNumber}
+                      </Link>
+                    </div>
                   </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
-                    <span>Por {movement.userName}</span>
-                    <span className="tabular-nums">
-                      {formatDateAndTime(new Date(movement.createdAt))}
-                    </span>
-                    <Link
-                      href={`/admin/pedidos/${movement.orderNumber}`}
-                      className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
-                    >
-                      Pedido #{movement.orderNumber}
-                    </Link>
-                  </div>
+                  <ul className="mt-3 divide-y divide-line">
+                    {group.lines.map((line) => (
+                      <li
+                        key={line.productId}
+                        className="flex items-center justify-between gap-3 py-1.5 text-sm"
+                      >
+                        <span className="text-ink">{productName(line.productId)}</span>
+                        <span className="font-medium tabular-nums text-ink">
+                          {group.type === 'withdrawal' ? '−' : '+'}
+                          {line.quantity}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </Panel>
               ))}
             </div>
