@@ -4,10 +4,17 @@ import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
-import { Copy, FileSpreadsheet } from 'lucide-react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'buildgrid-ui'
+import { AlertTriangle, Copy, FileSpreadsheet } from 'lucide-react'
+import {
+  DataTable,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  type DataTableColumn,
+} from 'buildgrid-ui'
 import { ActionMenu } from '@/components/admin/ActionMenu'
-import { AdminHeading, Panel, Td, Th, TableWrap } from '@/components/admin/AdminUI'
+import { AdminHeading, Panel } from '@/components/admin/AdminUI'
 import { StockHistoryDialog } from '@/components/admin/StockHistoryDialog'
 import { Button } from '@/components/ui/Button'
 import { Select } from '@/components/ui/Field'
@@ -19,6 +26,18 @@ import { ProductsService } from '@/services/products'
 import { StockService } from '@/services/stock'
 
 type StockMovementEntry = StockMovement & { productId: string }
+
+/** Stock below this many units gets the warning icon. */
+const LOW_STOCK = 5
+
+const HEAD =
+  'border-b border-line bg-canvas-sunk px-4 py-3 text-xs font-semibold tracking-wide text-ink-soft uppercase'
+const CELL = 'border-b border-line px-4 py-3 align-middle text-sm text-ink'
+
+const normalise = (text: string) =>
+  text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+
+type ProductRow = ProductItem & { searchText: string }
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<ProductItem[] | null>(null)
@@ -185,6 +204,118 @@ export default function AdminProductsPage() {
     }
   }
 
+  const rows = useMemo<ProductRow[]>(
+    () =>
+      filtered.map((product) => ({
+        ...product,
+        searchText: normalise(`${product.name} ${product.id} ${product.type ?? ''}`),
+      })),
+    [filtered],
+  )
+
+  const columns: DataTableColumn<ProductRow>[] = [
+    {
+      key: 'name',
+      title: 'Produto',
+      sortable: true,
+      headerClassName: HEAD,
+      cellClassName: CELL,
+      customRenderer: (_, product) => (
+        <>
+          <span className="font-medium">{product.name}</span>
+          <span className="block text-xs text-ink-muted">
+            {product.type} · {product.id}
+          </span>
+        </>
+      ),
+    },
+    {
+      key: 'price',
+      title: 'Preço',
+      sortable: true,
+      align: 'right',
+      headerClassName: HEAD,
+      cellClassName: CELL,
+      customRenderer: (_, product) => (
+        <span className="tabular-nums">{formatCurrency(product.price)}</span>
+      ),
+    },
+    {
+      key: 'amount',
+      title: 'Quantidade',
+      sortable: true,
+      headerClassName: HEAD,
+      cellClassName: CELL,
+      customRenderer: (_, product) => {
+        const low = (product.amount ?? 0) < LOW_STOCK
+        return (
+          <div className="flex items-center gap-2">
+            <label className="sr-only" htmlFor={`qty-${product.id}`}>
+              Quantidade de {product.name}
+            </label>
+            <input
+              id={`qty-${product.id}`}
+              type="number"
+              min={0}
+              value={product.amount ?? 0}
+              onChange={(event) =>
+                patch(product.id, { amount: Number(event.target.value) })
+              }
+              className="w-20 rounded-lg border border-line bg-surface px-3 py-2 text-sm tabular-nums"
+            />
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => save(product)}
+              disabled={savingId === product.id}
+            >
+              Salvar
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setHistoryOf(product)}>
+              Histórico
+            </Button>
+            {low && (
+              <span
+                role="img"
+                title={`Estoque baixo: menos de ${LOW_STOCK} unidades`}
+                aria-label={`Estoque baixo: menos de ${LOW_STOCK} unidades`}
+              >
+                <AlertTriangle className="h-5 w-5 text-warning" aria-hidden="true" />
+              </span>
+            )}
+          </div>
+        )
+      },
+    },
+    {
+      key: 'available',
+      title: 'Disponibilidade',
+      headerClassName: HEAD,
+      cellClassName: CELL,
+      customRenderer: (_, product) => (
+        <div className="flex items-center gap-2">
+          {product.available ? (
+            <Badge tone="positive">Disponível</Badge>
+          ) : (
+            <Badge tone="warning">Esgotado</Badge>
+          )}
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={savingId === product.id}
+            onClick={() => {
+              const next = { ...product, available: !product.available }
+              patch(product.id, { available: next.available })
+              void save(next)
+            }}
+          >
+            {product.available ? 'Indisponibilizar' : 'Disponibilizar'}
+          </Button>
+        </div>
+      ),
+    },
+  ]
+
   return (
     <>
       <AdminHeading
@@ -247,84 +378,30 @@ export default function AdminProductsPage() {
           ) : filtered.length === 0 ? (
             <EmptyState title="Nenhum produto nesta categoria" />
           ) : (
-            <TableWrap>
-              <thead>
-                <tr>
-                  <Th>Produto</Th>
-                  <Th className="text-right">Preço</Th>
-                  <Th>Quantidade</Th>
-                  <Th>Disponibilidade</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.map((product) => (
-                  <tr key={product.id}>
-                    <Td>
-                      <span className="font-medium">{product.name}</span>
-                      <span className="block text-xs text-ink-muted">
-                        {product.type} · {product.id}
-                      </span>
-                    </Td>
-                    <Td className="text-right tabular-nums">
-                      {formatCurrency(product.price)}
-                    </Td>
-                    <Td>
-                      <div className="flex items-center gap-2">
-                        <label className="sr-only" htmlFor={`qty-${product.id}`}>
-                          Quantidade de {product.name}
-                        </label>
-                        <input
-                          id={`qty-${product.id}`}
-                          type="number"
-                          min={0}
-                          value={product.amount ?? 0}
-                          onChange={(event) =>
-                            patch(product.id, { amount: Number(event.target.value) })
-                          }
-                          className="w-20 rounded-lg border border-line bg-surface px-3 py-2 text-sm tabular-nums"
-                        />
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => save(product)}
-                          disabled={savingId === product.id}
-                        >
-                          Salvar
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => setHistoryOf(product)}
-                        >
-                          Histórico
-                        </Button>
-                      </div>
-                    </Td>
-                    <Td>
-                      <div className="flex items-center gap-2">
-                        {product.available ? (
-                          <Badge tone="positive">Disponível</Badge>
-                        ) : (
-                          <Badge tone="warning">Esgotado</Badge>
-                        )}
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={savingId === product.id}
-                          onClick={() => {
-                            const next = { ...product, available: !product.available }
-                            patch(product.id, { available: next.available })
-                            void save(next)
-                          }}
-                        >
-                          {product.available ? 'Indisponibilizar' : 'Disponibilizar'}
-                        </Button>
-                      </div>
-                    </Td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrap>
+            <DataTable
+              data={rows}
+              columns={columns}
+              searchFields={['searchText']}
+              pageSize={25}
+              className="[&_*]:border-line [&_table]:border-collapse [&_tbody_tr]:hover:bg-canvas-sunk/50"
+              tools={{
+                search: { placeholder: 'Nome, código ou categoria' },
+                filter: { hide: true },
+                columnSelector: { hide: true },
+                rowSelector: { hide: true },
+                export: { hide: true },
+              }}
+              labels={{
+                searchPlaceholder: 'Nome, código ou categoria',
+                paginationCounter:
+                  'Mostrando {{startIndex}} a {{endIndex}} de {{totalItems}} produtos',
+                noDataAvailable: 'Nenhum produto encontrado.',
+                noResultsWithFilters: 'Nenhum produto encontrado.',
+                searchBadgePrefix: 'Busca',
+                sortBadgePrefix: 'Ordem',
+                clearAllButton: 'Limpar',
+              }}
+            />
           )}
         </TabsContent>
 
