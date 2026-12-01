@@ -86,6 +86,23 @@ export const orderGrandTotal = (order: Order): number => {
 export const publicOrderUrl = (orderRef: string, locale = 'pt-BR'): string =>
   `${SITE.url}${localizedPath(`/pedidos/${orderRef}`, locale)}`
 
+/**
+ * Next order number: the highest existing one + 1, read with a single-document
+ * query. A customer's order must never fail over this lookup, so when it errors
+ * or comes back empty we use a random six-digit number (easy to spot) and the
+ * team renumbers that order by hand afterwards.
+ */
+const nextOrderNumber = async (): Promise<number> => {
+  try {
+    const snapshot = await getDocs(query(ordersRef, orderBy('orderId', 'desc'), limit(1)))
+    const last = Number(snapshot.docs[0]?.data().orderId)
+    if (Number.isFinite(last)) return last + 1
+  } catch (error) {
+    console.error('Falha ao descobrir o próximo número de pedido', error)
+  }
+  return 100000 + Math.floor(Math.random() * 900000)
+}
+
 export const OrdersService = {
   async getOrders(statusToFilter = ''): Promise<Order[]> {
     const snapshot = await getDocs(
@@ -127,8 +144,7 @@ export const OrdersService = {
     coupon?: Coupon,
     locale = 'pt-BR',
   ): Promise<{ orderNumber: number; orderRef: string }> {
-    const lastOrder = (await OrdersService.getOrders()).pop()
-    const orderNumber = lastOrder ? Number(lastOrder.orderId) + 1 : 0
+    const orderNumber = await nextOrderNumber()
     const items = cart.items
       .filter((item) => item.amount)
       .map((item) => {
@@ -204,8 +220,7 @@ export const OrdersService = {
    * the history, comments, assignee and stock movements are not carried over.
    */
   async duplicateOrder(order: Order): Promise<{ orderNumber: number; orderRef: string }> {
-    const lastOrder = (await OrdersService.getOrders()).pop()
-    const orderNumber = lastOrder ? Number(lastOrder.orderId) + 1 : 0
+    const orderNumber = await nextOrderNumber()
     const user = UsersService.getStoredUser()
     const now = new Date().toISOString()
 
