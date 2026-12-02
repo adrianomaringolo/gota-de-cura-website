@@ -40,6 +40,14 @@ export const formatDateAndTime = (date: Date, locale = 'pt-BR'): string =>
       }).format(date)
     : ''
 
+export const formatTime = (date: Date, locale = 'pt-BR'): string =>
+  isValid(date)
+    ? new Intl.DateTimeFormat(intlLocale(locale), {
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(date)
+    : ''
+
 /** "há 15 min", "há 2h", "há 3d" — a compact relative time for admin-only tags. */
 export const formatTimeAgo = (date: Date, now: Date = new Date()): string => {
   if (!isValid(date)) return '—'

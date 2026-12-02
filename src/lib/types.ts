@@ -199,17 +199,22 @@ export interface StockLine {
   quantity: number
 }
 
-/** A withdrawal from, or return to, a product's stock; kept per product. */
+/**
+ * A change to a product's stock, kept per product: a withdrawal or return
+ * reported by an order, or a manual adjustment of the quantity.
+ */
 export interface StockMovement {
   id: string
-  type: 'withdrawal' | 'return'
+  type: 'withdrawal' | 'return' | 'adjustment'
+  /** Units moved; signed (new − old) on adjustments, positive otherwise. */
   quantity: number
   /** Stock right after this movement. */
   balanceAfter: number
   userName: string
   createdAt: string
-  orderNumber: number
-  orderRef: string
+  /** Both absent on adjustments. */
+  orderNumber?: number
+  orderRef?: string
 }
 
 export interface Order {

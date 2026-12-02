@@ -11,7 +11,7 @@ import {
   where,
 } from 'firebase/firestore'
 import { db } from '@/lib/firebase'
-import type { Order, StockLine, StockMovement } from '@/lib/types'
+import type { Order, ProductItem, StockLine, StockMovement } from '@/lib/types'
 import { UsersService } from './users'
 
 const productsRef = collection(db, 'products')
@@ -19,7 +19,7 @@ const ordersRef = collection(db, 'orders')
 const movementsRef = (productId: string) =>
   collection(db, 'products', productId, 'stockMovements')
 
-export type StockKind = StockMovement['type']
+export type StockKind = Exclude<StockMovement['type'], 'adjustment'>
 
 const describe = (kind: StockKind, lines: StockLine[]) =>
   `${kind === 'withdrawal' ? 'Retirada de produtos do estoque' : 'Devolução de produtos ao estoque'}: ${lines
@@ -78,6 +78,32 @@ export const StockService = {
       id: entry.id,
       productId: entry.ref.parent.parent?.id ?? '',
     }))
+  },
+
+  /**
+   * Saves a product from the stock screen. When the quantity differs from the
+   * stored one, an adjustment goes into the product's history in the same
+   * transaction.
+   */
+  async saveProduct(product: ProductItem): Promise<void> {
+    const userName = UsersService.getStoredUser()?.name ?? '—'
+
+    await runTransaction(db, async (tx) => {
+      const productRef = doc(productsRef, product.id)
+      const snap = await tx.get(productRef)
+      const before = Number(snap.data()?.amount) || 0
+      const after = Number(product.amount) || 0
+
+      tx.set(productRef, { ...product })
+      if (!snap.exists() || before === after) return
+      tx.set(doc(movementsRef(product.id)), {
+        type: 'adjustment',
+        quantity: after - before,
+        balanceAfter: after,
+        userName,
+        createdAt: new Date().toISOString(),
+      } satisfies Omit<StockMovement, 'id'>)
+    })
   },
 
   /**

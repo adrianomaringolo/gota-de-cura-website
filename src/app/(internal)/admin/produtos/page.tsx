@@ -16,16 +16,24 @@ import {
 import { ActionMenu } from '@/components/admin/ActionMenu'
 import { AdminHeading, Panel } from '@/components/admin/AdminUI'
 import { StockHistoryDialog } from '@/components/admin/StockHistoryDialog'
+import {
+  formatStockChange,
+  StockMovementBadge,
+} from '@/components/admin/StockMovementBadge'
 import { Button } from '@/components/ui/Button'
 import { Select } from '@/components/ui/Field'
 import { Badge, EmptyState, LoadingRows } from '@/components/ui/Feedback'
-import { formatCurrency, formatDateAndTime, formatTimeAgo } from '@/lib/format'
+import {
+  formatCurrency,
+  formatDateAndTime,
+  formatTime,
+  formatTimeAgo,
+} from '@/lib/format'
 import { productTypes } from '@/lib/product-types'
-import type { ProductItem, StockMovement } from '@/lib/types'
+import { groupStockHistory, type StockMovementEntry } from '@/lib/stock-history'
+import type { ProductItem } from '@/lib/types'
 import { ProductsService } from '@/services/products'
 import { StockService } from '@/services/stock'
-
-type StockMovementEntry = StockMovement & { productId: string }
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -79,43 +87,10 @@ export default function AdminProductsPage() {
   const lastUpdateTag =
     history && history.length > 0 ? formatTimeAgo(new Date(history[0].createdAt)) : null
 
-  /**
-   * One card per order+kind+instant: the lines a `StockService.move` call
-   * wrote together (e.g. a withdrawal with three products) share the same
-   * order, type and timestamp, so that triple groups them back into one.
-   * Sorted newest first, independent of `history`'s own order.
-   */
-  const historyGroups = useMemo(() => {
-    if (!history) return null
-    const groups = new Map<
-      string,
-      {
-        key: string
-        type: StockMovement['type']
-        userName: string
-        createdAt: string
-        orderNumber: number
-        lines: { productId: string; quantity: number }[]
-      }
-    >()
-    for (const movement of history) {
-      const key = `${movement.orderRef}-${movement.type}-${movement.createdAt}`
-      const line = { productId: movement.productId, quantity: movement.quantity }
-      const existing = groups.get(key)
-      if (existing) existing.lines.push(line)
-      else {
-        groups.set(key, {
-          key,
-          type: movement.type,
-          userName: movement.userName,
-          createdAt: movement.createdAt,
-          orderNumber: movement.orderNumber,
-          lines: [line],
-        })
-      }
-    }
-    return [...groups.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-  }, [history])
+  const historyGroups = useMemo(
+    () => (history ? groupStockHistory(history) : null),
+    [history],
+  )
 
   const filtered = useMemo(
     () =>
@@ -212,8 +187,9 @@ export default function AdminProductsPage() {
   const save = async (product: ProductItem) => {
     setSavingId(product.id)
     try {
-      await ProductsService.saveProduct(product)
+      await StockService.saveProduct(product)
       toast.success(`${product.name} atualizado`)
+      void loadHistory(rangeDays)
     } catch {
       toast.error('Não foi possível salvar')
     } finally {
@@ -337,7 +313,7 @@ export default function AdminProductsPage() {
     <>
       <AdminHeading
         title="Disponibilidade e estoque"
-        description="Tirar a disponibilidade impede novos pedidos do produto, mas ele continua visível no site. A quantidade desce sozinha quando um pedido avisa a retirada de produtos (e volta numa devolução); o histórico de cada produto fica em “Histórico”."
+        description="Tirar a disponibilidade impede novos pedidos do produto, mas ele continua visível no site. A quantidade desce sozinha quando um pedido avisa a retirada de produtos (e volta numa devolução); alterar e salvar a quantidade registra um ajuste. O histórico de cada produto fica em “Histórico”."
         actions={
           tab === 'produtos' ? (
             <>
@@ -439,40 +415,50 @@ export default function AdminProductsPage() {
           {historyGroups === null ? (
             <LoadingRows rows={5} />
           ) : historyGroups.length === 0 ? (
-            <EmptyState title="Nenhuma retirada ou devolução registrada" />
+            <EmptyState title="Nenhuma movimentação no período" />
           ) : (
             <div className="grid gap-3 lg:grid-cols-2">
               {historyGroups.map((group) => (
                 <Panel key={group.key} className="p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <Badge tone={group.type === 'withdrawal' ? 'warning' : 'positive'}>
-                        {group.type === 'withdrawal' ? 'Retirada' : 'Devolução'}
-                      </Badge>
+                      <StockMovementBadge type={group.type} />
                       <span className="text-sm text-ink-soft">Por {group.userName}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-3 text-sm">
                       <span className="tabular-nums text-ink-soft">
-                        {formatDateAndTime(new Date(group.createdAt))}
+                        {formatDateAndTime(new Date(group.startedAt))}
+                        {formatTime(new Date(group.startedAt)) !==
+                          formatTime(new Date(group.createdAt)) &&
+                          ` – ${formatTime(new Date(group.createdAt))}`}
                       </span>
-                      <Link
-                        href={`/admin/pedidos/${group.orderNumber}`}
-                        className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
-                      >
-                        Pedido #{group.orderNumber}
-                      </Link>
+                      {group.orderNumber !== undefined && (
+                        <Link
+                          href={`/admin/pedidos/${group.orderNumber}`}
+                          className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
+                        >
+                          Pedido #{group.orderNumber}
+                        </Link>
+                      )}
                     </div>
                   </div>
                   <ul className="mt-3 divide-y divide-line">
                     {group.lines.map((line) => (
                       <li
-                        key={line.productId}
+                        key={`${line.productId}-${line.id}`}
                         className="flex items-center justify-between gap-3 py-1.5 text-sm"
                       >
                         <span className="text-ink">{productName(line.productId)}</span>
-                        <span className="font-medium tabular-nums text-ink">
-                          {group.type === 'withdrawal' ? '−' : '+'}
-                          {line.quantity}
+                        <span className="flex items-center gap-3 tabular-nums">
+                          {line.type === 'adjustment' && (
+                            <span className="text-xs text-ink-muted">
+                              {formatTime(new Date(line.createdAt))} ·{' '}
+                              {line.balanceAfter - line.quantity} → {line.balanceAfter}
+                            </span>
+                          )}
+                          <span className="font-medium text-ink">
+                            {formatStockChange(line)}
+                          </span>
                         </span>
                       </li>
                     ))}
