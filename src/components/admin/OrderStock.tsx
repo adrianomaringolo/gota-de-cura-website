@@ -5,7 +5,6 @@ import toast from 'react-hot-toast'
 import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { Spinner } from '@/components/ui/Feedback'
-import { ORDER_STATUS } from '@/lib/constants'
 import type { Order, StockLine } from '@/lib/types'
 import { StockService, type StockKind } from '@/services/stock'
 import { Panel } from './AdminUI'
@@ -50,19 +49,6 @@ export function OrderStockPanel({
 }) {
   const [kind, setKind] = useState<StockKind | null>(null)
   const outstanding = order.stockWithdrawn ?? []
-  // From payment on (paid → finalized); not before, and not cancelled.
-  const canWithdraw = (
-    [
-      ORDER_STATUS.PAGO,
-      ORDER_STATUS.PREPARADO,
-      ORDER_STATUS.SEPARADO,
-      ORDER_STATUS.EM_FINALIZACAO,
-      ORDER_STATUS.FINALIZADO,
-    ] as string[]
-  ).includes(order.status)
-
-  if (!canWithdraw && outstanding.length === 0) return null
-
   return (
     <Panel className="p-5">
       <h2 className="font-display text-lg font-semibold text-ink">Estoque</h2>
@@ -86,14 +72,12 @@ export function OrderStockPanel({
       )}
 
       <div className="mt-4 flex flex-col gap-2">
-        {canWithdraw && (
-          <Button
-            onClick={() => setKind('withdrawal')}
-            disabled={suggestedLines(order, 'withdrawal').length === 0}
-          >
-            Avisar retirada de produtos
-          </Button>
-        )}
+        <Button
+          onClick={() => setKind('withdrawal')}
+          disabled={suggestedLines(order, 'withdrawal').length === 0}
+        >
+          Avisar retirada de produtos
+        </Button>
         {outstanding.length > 0 && (
           <Button variant="outline" onClick={() => setKind('return')}>
             Avisar devolução de produtos
