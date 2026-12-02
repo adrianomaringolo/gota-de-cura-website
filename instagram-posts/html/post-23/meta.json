@@ -1,0 +1,41 @@
+{
+  "title": "Presente que cuida: três ideias para três perfis",
+  "date": "2026-12-09",
+  "type": "carousel",
+  "template": "lista-ilustrada",
+  "format": "1080x1350",
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "title": "Capa",
+      "description": "Foto da mesa de produtos na varanda em duotone: 'Presente que cuida'"
+    },
+    {
+      "file": "slide-02.html",
+      "title": "Banho demorado",
+      "description": "Sabonete com hidrolato e sais de banho (ícone bath)"
+    },
+    {
+      "file": "slide-03.html",
+      "title": "Rotina corrida",
+      "description": "Sprays de óleos essenciais (ícone sparkles)"
+    },
+    {
+      "file": "slide-04.html",
+      "title": "Os pequenos",
+      "description": "Linha Gotinha de Cura (ícone baby)"
+    },
+    {
+      "file": "slide-05.html",
+      "title": "Fecho",
+      "description": "Vale-presente como saída, gotadecura.com.br e nota da Morada"
+    }
+  ],
+  "caption": "🎁 Três ideias de presente para três tipos de gente querida:\n\n🛁 Quem ama um banho demorado: sabonetes feitos com hidrolato no lugar da água e sais para escalda-pés.\n\n✨ Quem vive correndo: sprays de óleos essenciais, sem essência sintética, para cada momento do dia.\n\n🍼 Os pequenos: a linha Gotinha de Cura, para bebês e crianças pequenas.\n\nE se na hora bater a dúvida, o vale-presente vale no site e na loja física. 💜\n\n🛒 Acesse e faça sua reserva em gotadecura.com.br!\n\nGota de Cura, cuidando com amor 💖",
+  "tags": [
+    "produto",
+    "fim de ano",
+    "presente"
+  ],
+  "hashtags": []
+}

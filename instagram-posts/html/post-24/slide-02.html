@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: #faf8fc; font-family: 'Archivo', sans-serif; color: #211c2b; }
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #faf8fc; }
+  h1 { font-family: 'Petrona', serif; font-weight: 600; letter-spacing: -0.022em; }
+  .handle { position: absolute; right: 88px; bottom: 88px; font-size: 20px; color: #5f5b68; }
+  .handle em { color: #5d3b97; font-style: normal; }
+  .progress { position: absolute; left: 88px; bottom: 90px; display: flex; gap: 10px; }
+  .progress span { width: 12px; height: 12px; border-radius: 50%; background: #dfdce6; }
+  .progress span.active { background: #5d3b97; }
+  .mark { position: absolute; right: 84px; bottom: 78px; width: 52px; height: auto; opacity: 0.9; }
+  .blob { position: absolute; width: 760px; height: 760px; border-radius: 50%; pointer-events: none; }
+
+  .slide { padding: 120px 88px 180px; display: flex; flex-direction: column; justify-content: center; }
+  .blob { background: radial-gradient(circle, rgba(93,59,151,0.10) 0%, transparent 70%); top: -160px; right: -140px; width: 640px; height: 640px; }
+  .rule-mark { color: #5d3b97; }
+  .rule-mark::before { content: ''; display: block; width: 44px; height: 2px; background: currentColor; opacity: 0.45; margin-bottom: 20px; }
+  h1 { font-size: 62px; line-height: 1.06; color: #503484; max-width: 16ch; }
+  .lead { font-size: 32px; line-height: 1.5; color: #54505f; margin-top: 24px; max-width: 30ch; }
+  .card { background: #fff; border: 1px solid #dfdce6; border-radius: 24px; padding: 34px 44px; box-shadow: 0 6px 20px rgba(41,25,69,0.10); }
+  .card small { display: block; font-size: 16px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a24112; }
+  .card p { font-size: 30px; line-height: 1.4; color: #211c2b; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="blob"></div>
+  <div class="rule-mark"></div>
+  <h1>Com óleos essenciais e hidrolato</h1>
+  <p class="lead">A linha com aroma de planta, como o sabonete de alecrim.</p>
+  <div style="display:flex;flex-direction:column;gap:20px;margin-top:44px">
+    <div class="card"><small>Base</small><p>Óleos vegetais e azeite de oliva extra virgem.</p></div>
+    <div class="card"><small>Aroma</small><p>Óleos essenciais, sem essência sintética.</p></div>
+    <div class="card"><small>Líquido</small><p>Hidrolato destilado na chácara, no lugar da água.</p></div>
+  </div>
+  <div class="progress"><span></span><span class="active"></span><span></span><span></span><span></span><span></span></div><img class="mark" src="../../assets/logos/mark.png" alt="">
+</div>
+</body>
+</html>

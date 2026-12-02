@@ -1,0 +1,46 @@
+{
+  "title": "Do canteiro ao frasco",
+  "date": "2026-12-23",
+  "type": "carousel",
+  "template": "bastidores",
+  "format": "1080x1350",
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "title": "Capa",
+      "description": "Foto da árvore sobre os canteiros (photo-24): 'Do canteiro ao frasco', carimbo da chácara"
+    },
+    {
+      "file": "slide-02.html",
+      "title": "Cena: o canteiro",
+      "description": "Canteiros irrigados com lavanda (photo-14)"
+    },
+    {
+      "file": "slide-03.html",
+      "title": "Explicação",
+      "description": "Tudo no mesmo lugar, voluntários Gota de Cura; linha plantio, colheita, destilação, envase"
+    },
+    {
+      "file": "slide-04.html",
+      "title": "Cena: o vapor",
+      "description": "Demonstração do destilador (photo-18)"
+    },
+    {
+      "file": "slide-05.html",
+      "title": "Cena: o frasco",
+      "description": "Mesa de produtos na varanda (photo-17): Loja da Morada e site"
+    },
+    {
+      "file": "slide-06.html",
+      "title": "Fecho",
+      "description": "Convite para a visita guiada, botão gotadecura.com.br/visitas"
+    }
+  ],
+  "caption": "🌱 Antes de ser frasco, foi canteiro.\n\nTudo acontece na Chácara da Mãe Luzia, em Santo Antônio de Posse: plantamos sem agrotóxico, com adubo natural e água de nascente; colhemos; destilamos; e embalamos.\n\n⚗️ Do mesmo vapor saem o óleo essencial e o hidrolato.\n\n🤲 Quem faz cada etapa são os voluntários Gota de Cura, e nenhuma delas é terceirizada.\n\n🏡 Quer ver de perto? A visita guiada tem café da manhã, destilação ao vivo e uma volta pela chácara. Inscrição em gotadecura.com.br/visitas (link na bio).\n\n💜 Toda a renda sustenta os trabalhos assistenciais da Morada Espírita Prof. Lairi Hans.\n\nGota de Cura, cuidando com amor 💖",
+  "tags": [
+    "bastidores",
+    "chácara",
+    "visitas"
+  ],
+  "hashtags": []
+}

@@ -25,6 +25,9 @@ Cada template tem um `.md` nesta pasta e previews em `previews/<id>/`.
 | `ficha-da-planta` | [Ficha da planta](ficha-da-planta.md) | Lançamento ou apresentação de uma planta do catálogo, com nome popular e científico em destaque. | Carrossel 4–5 **ou** único | Exige foto da planta | 1 · Base |
 | `ficha-do-produto` | [Ficha do produto](ficha-do-produto.md) | Apresentar um produto pronto que não é uma planta só (sabonete, pomada, spray, Gotinha), com o que é e como usar. | Carrossel 4–5 **ou** único | Exige foto do produto | 1 · Base |
 | `foto-selo` | [Foto com selo](foto-selo.md) | Uma foto forte que se explica sozinha (Gotinha com os produtos, banca, canteiro), com o selo da gota (sem círculo) no canto e, se precisar, uma frase curta no rodapé. | Único | Exige 1 foto vertical | 1 · Base |
+| `foto-em-moldura` | [Foto em moldura](foto-em-moldura.md) | Uma foto que não pode ser cortada (vale, rótulo, mesa, objeto), mostrada inteira numa moldura de papel inclinada com legenda curta. | Único | Exige 1 foto, sem corte | 2 · Expressivo |
+| `foto-e-titulo` | [Foto e título](foto-e-titulo.md) | Foto inteira (qualquer proporção, sobre cópia desfocada), borda ondulada e título gigante em Fraunces com uma palavra em contorno. | Único | Exige 1 foto, sem corte | 3 · Ousado |
+| `foto-dupla` | [Foto dupla](foto-dupla.md) | Duas fotos inteiras em cartões inclinados com rótulos, selo de seta e título em Fraunces: antes e depois, canteiro e frasco, planta e produto. | Único | Exige 2 fotos, sem corte | 3 · Ousado |
 | `novidade-do-site` | [Novidade do site](novidade-do-site.md) | Anunciar uma mudança no próprio site (idioma novo, página ou função nova), mostrada com 1 a 3 cartões gráficos. | Único | Não usa foto: cartões ilustrados | 2 · Expressivo |
 | `bastidores` | [Bastidores da chácara](bastidores.md) | Contar um dia ou um processo da chácara (destilação, colheita, visita), alternando cena e explicação. | Carrossel 4–7 | Exige 2+ fotos | 1 · Base |
 | `mito-ou-verdade` | [Mito ou verdade](mito-ou-verdade.md) | Desmentir uma crença comum em uma frase de mito e uma de resposta. | Único | Não usa foto | 2 · Expressivo |
@@ -67,6 +70,10 @@ Cada template tem um `.md` nesta pasta e previews em `previews/<id>/`.
 |---|---|---|
 | ![](previews/mito-ou-verdade/slide-01.png) | ![](previews/receita-rapida/slide-01.png) | ![](previews/janela-em-arco/slide-01.png) |
 
+| `foto-em-moldura` | `foto-e-titulo` | `foto-dupla` |
+|---|---|---|
+| ![](previews/foto-em-moldura/slide-01.png) | ![](previews/foto-e-titulo/slide-01.png) | ![](previews/foto-dupla/slide-01.png) |
+
 ---
 
 ## Sugestão automática
@@ -87,6 +94,9 @@ Sinais no pedido que apontam para um template. É só **sugestão**: a skill sem
 | "receita", "como fazer", "passo a passo curto", "cubos de gelo", "spray caseiro", uso do hidrolato em até 3 passos | `receita-rapida` |
 | "só a foto", "foto sozinha", "foto com o selo", foto forte que dispensa texto | `foto-selo` |
 | foto vertical da chácara, "convite", "uma manhã na chácara", "planta da estação" com título curto | `janela-em-arco` |
+| "foto inteira", "sem cortar", "vale", "rótulo", "cartão", "bilhete", objeto fotografado, "lembrança" com legenda curta | `foto-em-moldura` |
+| foto qualquer proporção + "título e uma frase", "a nova bancada", "lote novo", "equipe", "evento" | `foto-e-titulo` |
+| "antes e depois", "de ontem e de hoje", "canteiro e frasco", "planta e produto", duas fotos para comparar | `foto-dupla` |
 | "frase de impacto", "lema", "manifesto", "frase da chácara", frase curta sem dado | `frase-gigante` |
 | nome de planta + "destaque", "chegou", "safra", e há foto recortada | `recorte-botanico` |
 | "passo a passo", "5 passos", "etapas da destilação", "do canteiro ao frasco" com fotos soltas | `colagem-de-gotas` |
@@ -101,6 +111,10 @@ de `carrossel-educativo`.
 Outro empate: **lista de itens**. Se todos os itens cabem em título + descrição curta, é
 `lista-ilustrada`; se cada um pede um componente diferente (card com dado, colunas,
 diagrama), é `carrossel-educativo`.
+
+Outro empate: **foto que não pode ser cortada**. Sem texto além de uma legenda, é `foto-em-moldura`; com
+título e apoio, `foto-e-titulo`; com duas fotos, `foto-dupla`. Foto que aguenta recorte e sangra na tela
+inteira é `foto-selo`; em arco, `janela-em-arco`.
 
 Outro empate: **produto com uma planta no nome** (ex.: "sabonete de lavanda"). Se o post fala
 da planta (origem, destilação, laudo), é `ficha-da-planta`; se fala do produto pronto

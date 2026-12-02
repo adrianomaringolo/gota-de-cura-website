@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: #291945; font-family: 'Archivo', sans-serif; color: #ffffff; }
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #291945; }
+  h1 { font-family: 'Petrona', serif; font-weight: 600; letter-spacing: -0.022em; }
+  .handle { position: absolute; right: 88px; bottom: 88px; font-size: 20px; color: rgba(255,255,255,0.8); }
+  .handle em { color: #dacbf9; font-style: normal; }
+  .progress { position: absolute; left: 88px; bottom: 90px; display: flex; gap: 10px; }
+  .progress span { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+  .progress span.active { background: #dacbf9; }
+  .mark { position: absolute; right: 84px; bottom: 78px; width: 52px; height: auto; opacity: 0.9; }
+  .blob { position: absolute; width: 760px; height: 760px; border-radius: 50%; pointer-events: none; }
+
+  .logo { height: auto; align-self: flex-start; filter: brightness(0) invert(1); }
+  .cta { display: flex; align-items: center; gap: 16px; background: #ffffff; color: #503484; font-weight: 700;
+    letter-spacing: -0.01em; border-radius: 999px; align-self: flex-start; box-shadow: 0 12px 38px rgba(41,25,69,0.48); }
+  .cta svg { width: 28px; height: 28px; }
+
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(41,25,69,0) 0%, rgba(41,25,69,0) 58%, rgba(41,25,69,0.86) 86%, rgba(41,25,69,0.94) 100%); }
+  .caption { position: absolute; left: 88px; right: 88px; bottom: 180px; }
+  .time { font-family: 'Petrona', serif; font-style: italic; font-weight: 500; font-size: 46px; color: #f0c8ae; }
+  .caption p { font-size: 34px; line-height: 1.45; color: rgba(255,255,255,0.92); max-width: 34ch; margin-top: 10px; }
+  .mark { filter: brightness(0) invert(1); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <img class="photo" src="cena-03.jpg" style="object-position:50% 40%" alt="Voluntária mostrando o destilador de inox a um grupo, ao lado de um biombo branco">
+  <div class="scrim"></div>
+  <div class="caption"><div class="time">Depois, o vapor</div><p>A planta colhida na hora vai para o destilador. Do mesmo vapor saem o óleo essencial e o hidrolato.</p></div>
+  <div class="progress"><span></span><span></span><span></span><span class="active"></span><span></span><span></span></div><img class="mark" src="../../assets/logos/mark.png" alt="">
+</div>
+</body>
+</html>

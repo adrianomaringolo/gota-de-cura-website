@@ -2,7 +2,7 @@
 
 > Índice de todos os posts criados. **Atualize este arquivo sempre que criar, publicar ou arquivar um post.**
 >
-> Última atualização: 2026-11-10
+> Última atualização: 2026-12-01
 
 Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produção / revisão · ⚪️ rascunho
 
@@ -30,6 +30,10 @@ Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produ�
 | post-19 | Breu branco, direto da Amazônia | 2026-11-09 | Único | `foto-selo` | 1 | 🟡 | Foto da resina de breu branco em bandeja de madeira; faixa 'Breu branco' com apoio sobre o hidrolato disponível |
 | post-20 | Um spray para cada momento | 2026-11-11 | Único | `foto-selo` | 1 | 🟡 | Foto da fileira de sprays (Relaxamento, Prosperidade, Respire bem); faixa no rodapé. Há duas pessoas desfocadas ao fundo |
 | post-21 | Laranja sanguínea: origem, a cor que vem do frio e como usar o hidrolato | 2026-11-10 | Único | `chamada-blog` | 1 | 🟢 | Chamada para o post do blog de 07/11, com o título do próprio post. Foto de capa é o hero do blog (1200×500, ampliada: fica um pouco macia) |
+| post-22 | Vale-presente para o fim de ano | 2026-12-02 | Único | `foto-e-titulo` | 1 | 🟡 | Nível 3. Produto — 'Vale que cuida', vale-presente no site ou na loja; foto real dos vales impressos inteira (sem corte) com título Fraunces e selo 'Presente'. Link /vales só na legenda |
+| post-23 | Presente que cuida: três ideias para três perfis | 2026-12-09 | Carrossel | `lista-ilustrada` | 5 | 🟡 | Produto — banho (sabonete e sais), rotina (sprays) e os pequenos (Gotinha de Cura); fecho com o vale-presente |
+| post-24 | Três sabonetes, três peles | 2026-12-11 | Carrossel | `carrossel-educativo` | 6 | 🟡 | Produto — as linhas com óleos essenciais, de argila e de manteiga, e como escolher. Capa é colagem das imagens de categoria |
+| post-25 | Do canteiro ao frasco | 2026-12-23 | Carrossel | `bastidores` | 6 | 🟡 | Bastidores — canteiro, destilação e frasco na Chácara da Mãe Luzia; convite para /visitas. Fotos de public/images/visit (24, 14, 18, 17) |
 > Todos os posts usam **1080×1350** (formato padrão do feed).
 
 ---

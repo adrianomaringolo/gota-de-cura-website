@@ -34,6 +34,9 @@ previews e tabela de sugestão). A skill pergunta qual usar antes de desenhar.
 | `ficha-da-planta` | Planta do catálogo em destaque (carrossel ou único). |
 | `ficha-do-produto` | Produto pronto que não é uma planta só (sabonete, pomada, Gotinha). |
 | `foto-selo` | Slide único com a foto sangrada e o selo da gota (sem círculo) no canto; texto só em faixa curta opcional. |
+| `foto-em-moldura` | Nível 2. Foto que não pode ser cortada, inteira numa moldura de papel inclinada com legenda curta. |
+| `foto-e-titulo` | Nível 3. Foto inteira (qualquer proporção), borda ondulada e título gigante em Fraunces com uma palavra em contorno. |
+| `foto-dupla` | Nível 3. Duas fotos inteiras em cartões inclinados, com rótulos, selo de seta e título em Fraunces. |
 | `novidade-do-site` | Slide único anunciando uma novidade do site, com ilustração em cartões. |
 | `bastidores` | Dia ou processo da chácara, alternando cena e explicação. |
 | `mito-ou-verdade` | Nível 2. Slide diagonal: mito riscado em cima, verdade embaixo. |
@@ -147,7 +150,7 @@ Via Google Fonts:
 - **Eyebrow / label**: `Archivo`, 15–17px, weight 700, `letter-spacing: 0.14em`,
   `text-transform: uppercase`, cor `#5f5b68`.
 - **Nome científico**: `Petrona` itálico, cor `#54505f`.
-- **Exceção (templates de nível 3)**: `frase-gigante`, `recorte-botanico`, `colagem-de-gotas` e `rotulo-laudo` usam **Fraunces** (800, `SOFT` 100, `WONK` 1) só em títulos de destaque, números e percentuais. Nunca em corpo, apoio, rótulos ou nos demais templates.
+- **Exceção (templates de nível 3)**: `frase-gigante`, `recorte-botanico`, `colagem-de-gotas`, `rotulo-laudo`, `foto-e-titulo` e `foto-dupla` usam **Fraunces** (800, `SOFT` 100, `WONK` 1) só em títulos de destaque, números e percentuais. Nunca em corpo, apoio, rótulos ou nos demais templates.
 - **Cards**: título 24–28px Petrona weight 600, corpo 19–22px Archivo weight 400.
 
 ---

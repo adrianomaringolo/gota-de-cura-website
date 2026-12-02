@@ -1,0 +1,45 @@
+{
+  "title": "Três sabonetes, três peles",
+  "date": "2026-12-11",
+  "type": "carousel",
+  "template": "carrossel-educativo",
+  "format": "1080x1350",
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "title": "Capa",
+      "description": "Colagem de três sabonetes (argila roxa, manteiga de castanha do Pará, alecrim): 'Três sabonetes, três peles'"
+    },
+    {
+      "file": "slide-02.html",
+      "title": "Com óleos essenciais",
+      "description": "Cards: base, aroma, líquido (hidrolato no lugar da água)"
+    },
+    {
+      "file": "slide-03.html",
+      "title": "De argila",
+      "description": "Grade com as seis argilas; aroma do azeite, sem óleos essenciais"
+    },
+    {
+      "file": "slide-04.html",
+      "title": "De manteiga",
+      "description": "Lista: azeite extra virgem, hidrolatos da chácara, feito à mão"
+    },
+    {
+      "file": "slide-05.html",
+      "title": "Como escolher",
+      "description": "Três linhas: aroma de planta, só azeite, banho cremoso"
+    },
+    {
+      "file": "slide-06.html",
+      "title": "Fecho",
+      "description": "gotadecura.com.br e nota da Morada"
+    }
+  ],
+  "caption": "🧼 Três linhas de sabonete artesanal, três jeitos de cuidar do banho:\n\n🌿 Com óleos essenciais: aroma de planta, como o de alecrim, feito com hidrolato no lugar da água.\n\n🏺 De argila: sem óleo essencial, só o aroma do azeite de oliva extra virgem e a argila natural, em seis cores.\n\n🥥 De manteiga: cremoso, com hidrolatos orgânicos destilados na chácara.\n\nTodos feitos à mão, com azeite de oliva extra virgem. Qual é o seu? 👇\n\n🛒 Acesse e faça sua reserva em gotadecura.com.br!\n\nGota de Cura, cuidando com amor 💖",
+  "tags": [
+    "produto",
+    "sabonetes"
+  ],
+  "hashtags": []
+}
