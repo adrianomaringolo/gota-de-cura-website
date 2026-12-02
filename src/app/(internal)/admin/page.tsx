@@ -7,8 +7,9 @@ import { Badge } from '@/components/ui/Feedback'
 import { useLoggedUser } from '@/lib/hooks'
 import { visibleSections } from '@/lib/admin-nav'
 import { computeOrderKpis, formatDuration, formatPercent } from '@/lib/order-kpis'
-import type { Order } from '@/lib/types'
+import type { Order, ProductItem } from '@/lib/types'
 import { OrdersService } from '@/services/orders'
+import { ProductsService } from '@/services/products'
 import { TestimonyService, testimonyStatus } from '@/services/testimony'
 
 /** How many of the latest orders the KPIs are computed over. */
@@ -81,6 +82,97 @@ function OrderKpiSection() {
             </span>
           }
           hint="Unidades, sem cancelados"
+        />
+      </div>
+    </section>
+  )
+}
+
+/** Same threshold as the products page: fewer than this many units is "low". */
+const LOW_STOCK = 5
+
+function StockList({
+  title,
+  empty,
+  items,
+  tone,
+}: {
+  title: string
+  empty: string
+  items: ProductItem[]
+  tone: 'danger' | 'warning'
+}) {
+  return (
+    <div className="rounded-xl border border-line bg-surface p-5">
+      <h3 className="flex items-center justify-between font-display text-base font-semibold text-ink">
+        {title}
+        <Badge tone={tone === 'danger' ? 'warning' : 'neutral'}>{items.length}</Badge>
+      </h3>
+      {items.length === 0 ? (
+        <p className="mt-3 text-sm text-ink-soft">{empty}</p>
+      ) : (
+        <ul className="mt-3 max-h-72 divide-y divide-line overflow-y-auto">
+          {items.map((product) => (
+            <li key={product.id}>
+              <Link
+                href="/admin/produtos"
+                className="flex items-center justify-between gap-3 py-2 text-sm text-ink hover:text-brand"
+              >
+                <span className="min-w-0 truncate">{product.name}</span>
+                <span className="shrink-0 tabular-nums text-ink-soft">
+                  {product.amount ?? 0} un.
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+function StockSection() {
+  const [products, setProducts] = useState<ProductItem[] | null>(null)
+
+  useEffect(() => {
+    ProductsService.getProducts()
+      .then(setProducts)
+      .catch(() => setProducts([]))
+  }, [])
+
+  const { zeroed, low } = useMemo(() => {
+    const visible = (products ?? []).filter((p) => !p.hidden)
+    const byName = (a: ProductItem, b: ProductItem) => a.name.localeCompare(b.name, 'pt-BR')
+    return {
+      zeroed: visible.filter((p) => (p.amount ?? 0) <= 0).sort(byName),
+      low: visible
+        .filter((p) => (p.amount ?? 0) > 0 && (p.amount ?? 0) < LOW_STOCK)
+        .sort((a, b) => (a.amount ?? 0) - (b.amount ?? 0) || byName(a, b)),
+    }
+  }, [products])
+
+  if (!products) return null
+
+  return (
+    <section aria-labelledby="stock-title" className="mb-10">
+      <h2 id="stock-title" className="font-display text-xl font-semibold text-ink">
+        Estoque
+      </h2>
+      <p className="mt-1 mb-4 text-sm text-ink-soft">
+        Produtos sem unidades e com menos de {LOW_STOCK} unidades.
+      </p>
+      <div className="grid gap-3 md:grid-cols-2">
+        <StockList
+          title="Zerados"
+          empty="Nenhum produto zerado."
+          items={zeroed}
+          tone="danger"
+        />
+        <StockList
+          title="Estoque baixo"
+          empty="Nenhum produto com estoque baixo."
+          items={low}
+          tone="warning"
         />
       </div>
     </section>
@@ -176,6 +268,8 @@ export default function AdminHomePage() {
       <AdminHeading title={`Olá, ${firstName}`} description="Escolha por onde começar." />
 
       {isAdmin && <PendingTestimoniesNotice />}
+
+      <StockSection />
 
       <OrderKpiSection />
 
