@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
-import { AlertTriangle, Copy, FileSpreadsheet } from 'lucide-react'
+import { AlertTriangle, Copy, FileSpreadsheet, Loader2 } from 'lucide-react'
 import {
   DataTable,
   Tabs,
@@ -261,8 +261,12 @@ export default function AdminProductsPage() {
               variant="outline"
               onClick={() => save(product)}
               disabled={savingId === product.id}
+              aria-busy={savingId === product.id}
             >
-              Salvar
+              {savingId === product.id && (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              )}
+              {savingId === product.id ? 'Salvando…' : 'Salvar'}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setHistoryOf(product)}>
               Histórico
