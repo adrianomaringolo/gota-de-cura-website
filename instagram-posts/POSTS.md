@@ -41,7 +41,7 @@ Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produ�
 | post-33 | Spray Concentração: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
 | post-34 | Spray Limpeza: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
 | post-35 | Spray Respire bem: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
-| post-36 | Sprays energéticos para todos os momentos | 2026-12-14 | Único (2160×1350) | grade avulsa | 1 | 🔵 Revisão | Sprays / Natal |
+| post-36 | Sprays energéticos para todos os momentos | 2026-12-14 | Único | grade avulsa | 1 | 🔵 Revisão | Sprays / Natal |
 > Todos os posts usam **1080×1350** (formato padrão do feed).
 
 ---
@@ -234,7 +234,7 @@ Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produ�
 
 ### post-36 — Sprays energéticos para todos os momentos
 
-- **Slide único** horizontal (2160×1350): grade dos posts 29 a 35 e um quadro branco com a gota e a frase da coleção. **Status:** 🔵 aguardando revisão.
+- **Slide único** (grade 3×3): os posts 29 a 35 e um quadro branco com a gota e a frase da coleção. **Status:** 🔵 aguardando revisão.
 
 ---
 
