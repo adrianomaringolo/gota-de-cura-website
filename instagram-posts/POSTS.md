@@ -34,14 +34,14 @@ Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produ�
 | post-23 | Presente que cuida: três ideias para três perfis | 2026-12-09 | Carrossel | `lista-ilustrada` | 5 | 🟢 | Produto — banho (sabonete e sais), rotina (sprays) e os pequenos (Gotinha de Cura); fecho com o vale-presente |
 | post-24 | Três sabonetes, três peles | 2026-12-11 | Carrossel | `carrossel-educativo` | 6 | 🔵 | Produto — as linhas com óleos essenciais, de argila e de manteiga, e como escolher. Capa é colagem das imagens de categoria |
 | post-25 | Do canteiro ao frasco | 2026-12-23 | Carrossel | `bastidores` | 6 | 🟡 | Bastidores — canteiro, destilação e frasco na Chácara da Mãe Luzia; convite para /visitas. Fotos de public/images/visit (24, 14, 18, 17) |
-| post-29 | Spray Prosperidade: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
-| post-30 | Spray Aconchego: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
-| post-31 | Spray Alto Astral: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
-| post-32 | Spray Relaxamento: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
-| post-33 | Spray Concentração: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
-| post-34 | Spray Limpeza: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
-| post-35 | Spray Respire bem: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
-| post-36 | Sprays energéticos para todos os momentos | 2026-12-14 | Único | grade avulsa | 1 | 🔵 Revisão | Sprays / Natal |
+| post-29 | Spray Prosperidade: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🟡 | Sprays / Natal |
+| post-30 | Spray Aconchego: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🟡 | Sprays / Natal |
+| post-31 | Spray Alto Astral: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🟡 | Sprays / Natal |
+| post-32 | Spray Relaxamento: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🟡 | Sprays / Natal |
+| post-33 | Spray Concentração: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🟡 | Sprays / Natal |
+| post-34 | Spray Limpeza: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🟡 | Sprays / Natal |
+| post-35 | Spray Respire bem: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🟡 | Sprays / Natal |
+| post-36 | Sprays energéticos para todos os momentos | 2026-12-14 | Único | grade avulsa | 1 | 🟡 | Sprays / Natal |
 > Todos os posts usam **1080×1350** (formato padrão do feed).
 
 ---
@@ -206,35 +206,35 @@ Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produ�
 
 ### post-29 — Spray Prosperidade: presente de Natal
 
-- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Prosperidade, sangrado, em cenário de Natal com laranja, canela e lanterna. **Status:** 🔵 aguardando revisão.
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Prosperidade, sangrado, em cenário de Natal com laranja, canela e lanterna. **Status:** 🟡 aprovado.
 
 ### post-30 — Spray Aconchego: presente de Natal
 
-- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Aconchego, sangrado, com camomila, lavanda e vela. **Status:** 🔵 aguardando revisão.
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Aconchego, sangrado, com camomila, lavanda e vela. **Status:** 🟡 aprovado.
 
 ### post-31 — Spray Alto Astral: presente de Natal
 
-- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Alto Astral, sangrado, com laranja, limão, alecrim e hortelã. **Status:** 🔵 aguardando revisão.
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Alto Astral, sangrado, com laranja, limão, alecrim e hortelã. **Status:** 🟡 aprovado.
 
 ### post-32 — Spray Relaxamento: presente de Natal
 
-- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Relaxamento, sangrado, com lavanda, camomila e lua na janela. **Status:** 🔵 aguardando revisão.
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Relaxamento, sangrado, com lavanda, camomila e lua na janela. **Status:** 🟡 aprovado.
 
 ### post-33 — Spray Concentração: presente de Natal
 
-- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Concentração, sangrado, em mesa de estudo com limão, hortelã e alecrim. **Status:** 🔵 aguardando revisão.
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Concentração, sangrado, em mesa de estudo com limão, hortelã e alecrim. **Status:** 🟡 aprovado.
 
 ### post-34 — Spray Limpeza: presente de Natal
 
-- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Limpeza, sangrado, com flor de lótus, cristal e vela. **Status:** 🔵 aguardando revisão.
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Limpeza, sangrado, com flor de lótus, cristal e vela. **Status:** 🟡 aprovado.
 
 ### post-35 — Spray Respire bem: presente de Natal
 
-- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Respire bem, sangrado, com eucalipto, hortelã, limão e alecrim. **Status:** 🔵 aguardando revisão.
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Respire bem, sangrado, com eucalipto, hortelã, limão e alecrim. **Status:** 🟡 aprovado.
 
 ### post-36 — Sprays energéticos para todos os momentos
 
-- **Slide único** (grade 3×3): os posts 29 a 35 e um quadro branco com a gota e a frase da coleção. **Status:** 🔵 aguardando revisão.
+- **Slide único** (grade 3×3): os posts 29 a 35 e um quadro branco com a gota e a frase da coleção. **Status:** 🟡 aprovado.
 
 ---
 
