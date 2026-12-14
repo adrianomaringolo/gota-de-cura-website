@@ -190,7 +190,7 @@ export const productTypes: ProductType[] = [
     description: '',
     image: 'acessorios.jpg',
     mode: 'type',
-  },
+  },*/
   {
     id: 'vales',
     type: 'Vales',
@@ -199,7 +199,12 @@ export const productTypes: ProductType[] = [
       '<p>Que tal dar um vale-presente para alguém querido?</p><p>Os vales podem ser usados pelo site ou na nossa loja física.</p>',
     image: 'vales.jpg',
     mode: 'type',
-  },*/
+    en: {
+      label: 'Gift cards',
+      description:
+        '<p>How about giving a gift card to someone you love?</p><p>Gift cards can be used on the website or in our shop.</p>',
+    },
+  },
   {
     id: 'amazonia',
     type: 'Cantinho da Amazônia',

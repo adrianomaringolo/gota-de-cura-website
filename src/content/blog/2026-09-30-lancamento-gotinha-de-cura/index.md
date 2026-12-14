@@ -1,7 +1,7 @@
 ---
 title: 'Chegou a Gotinha de Cura: nossa linha para bebês e crianças pequenas'
 excerpt: 'A Gotinha de Cura nasceu de uma pergunta que a gente ouvia toda semana: "tem alguma coisa da Gota de Cura que eu possa usar no meu bebê?". Agora tem. São três produtos suaves, com baixa concentração de óleos essenciais ou nenhum, pensados para o banho, a massagem e a hora de dormir. Veja o que tem em cada um, como usar e quais cuidados continuam valendo.'
-author: 'Equipe Gota de cura'
+author: 'Equipe Gota de Cura'
 publishedAt: '2026-09-30'
 tags: ['gotinha de cura', 'lançamento', 'cuidados com crianças', 'aromaterapia', 'segurança']
 featured: true

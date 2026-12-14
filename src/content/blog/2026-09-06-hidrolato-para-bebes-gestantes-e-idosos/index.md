@@ -1,7 +1,7 @@
 ---
 title: 'Hidrolato para bebês, gestantes e idosos: quando ele é a escolha mais segura'
 excerpt: 'Em bebês, na gravidez, na amamentação e na terceira idade, o óleo essencial pede uma cautela que não é frescura: a concentração é alta e a margem de erro é pequena. O hidrolato sai da mesma destilação, mas é água aromática, suave o bastante para entrar na rotina desses casos com muito menos risco. Veja quando ele funciona e quais cuidados continuam valendo.'
-author: 'Equipe Gota de cura'
+author: 'Equipe Gota de Cura'
 publishedAt: '2026-09-06'
 tags: ['hidrolatos', 'segurança', 'aromaterapia', 'cuidados com crianças', 'gestação']
 featured: false

@@ -1,7 +1,7 @@
 ---
 title: 'Laranja sanguínea: origem, a cor que vem do frio e como usar o hidrolato'
 excerpt: 'Ela nasceu de uma mutação, na Sicília, e só fica vermelha por dentro quando a noite esfria. Conheça a laranja sanguínea (Citrus sinensis), de onde ela vem, por que a polpa tem essa cor e como usar o hidrolato no rosto, no corpo e no ambiente, com os cuidados que não podem faltar.'
-author: 'Equipe Gota de cura'
+author: 'Equipe Gota de Cura'
 publishedAt: '2026-11-07'
 tags: ['laranja sanguínea', 'citrus', 'hidrolatos', 'aromaterapia', 'plantas']
 featured: false

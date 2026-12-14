@@ -1,7 +1,7 @@
 ---
 title: 'Óleo essencial ou hidrolato: qual a diferença (e quando usar cada um)'
 excerpt: 'Os dois saem do mesmo alambique e da mesma planta, mas não são a mesma coisa: um é puro óleo, concentrado e potente; o outro é água aromática, suave o bastante para usar sem diluir. Entenda a diferença, as formas de uso e os cuidados de segurança de cada um.'
-author: 'Equipe Gota de cura'
+author: 'Equipe Gota de Cura'
 publishedAt: '2026-08-19'
 tags: ['óleos essenciais', 'hidrolatos', 'destilação', 'aromaterapia']
 featured: false

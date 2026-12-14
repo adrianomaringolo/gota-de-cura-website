@@ -1,7 +1,7 @@
 ---
 title: 'Por que um aroma chega antes do pensamento'
 excerpt: 'O olfato é o único sentido que chega direto às partes do cérebro ligadas à emoção e à memória, sem passar por um filtro antes. É por isso que um cheiro muda seu estado antes de você pensar em qualquer coisa, e isso ajuda a entender, com honestidade, o que a aromaterapia realmente pode fazer pela sua saúde.'
-author: 'Equipe Gota de cura'
+author: 'Equipe Gota de Cura'
 publishedAt: '2026-08-03'
 tags: ['aromaterapia', 'saúde integral', 'olfato']
 featured: true

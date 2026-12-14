@@ -1,4 +1,4 @@
-# Guia de escrita do blog da Gota de cura
+# Guia de escrita do blog da Gota de Cura
 
 Fonte de verdade para a skill `blog-post-writer`. Criado a partir dos posts publicados até 2026-10-04 e do banco de ideias em `ideias-blog-conaroma.md`.
 
@@ -40,7 +40,7 @@ Pasta: `src/content/blog/AAAA-MM-DD-slug/` com `index.md` (pt-BR, original) e `i
 ---
 title: ''
 excerpt: ''
-author: 'Equipe Gota de cura'   # en: 'The Gota de Cura team'
+author: 'Equipe Gota de Cura'   # en: 'The Gota de Cura team'
 publishedAt: 'AAAA-MM-DD'
 tags: []                         # no en-US, tags em inglês
 featured: false
@@ -58,7 +58,7 @@ O en-US não é tradução literal: mesma estrutura, mesmos headings (traduzidos
 - Fotos do Pexels via skill `pexels-search`: **hero 1200×500**, **inline 800×450**. Preferir fotos de frascos âmbar com spray, plantas, mãos e ambientes reais.
 - `alt` descritivo da cena, nunca genérico. No en-US, alt em inglês.
 - Referência no corpo: `![alt](/images/blog/<slug>/<arquivo>.jpg)`.
-- Fotos de produto da Gota de cura (frascos de 10 ml e 120 ml) existem nas pastas dos posts anteriores e podem ser reaproveitadas.
+- Fotos de produto da Gota de Cura (frascos de 10 ml e 120 ml) existem nas pastas dos posts anteriores e podem ser reaproveitadas.
 
 ## Segurança e cuidados (checklist)
 

@@ -1,7 +1,7 @@
 ---
 title: 'O que dá para fazer com um hidrolato: guia de usos no dia a dia'
 excerpt: 'Rosto, corpo, cabelo, casa, pequenos cuidados e até a cozinha: um guia prático, organizado por situação, para tirar o hidrolato do armário e usar de verdade, com os cuidados que cada uso pede.'
-author: 'Equipe Gota de cura'
+author: 'Equipe Gota de Cura'
 publishedAt: '2026-10-15'
 tags: ['hidrolatos', 'usos do hidrolato', 'aromaterapia', 'cuidados com a pele', 'dia a dia']
 featured: false

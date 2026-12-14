@@ -1,7 +1,7 @@
 ---
 title: 'Melaleuca (tea tree): origem, propriedades e como usar o óleo essencial e o hidrolato'
 excerpt: 'Da beira dos rios do leste da Austrália para os kits de primeiros socorros e daí para a nossa destilaria: a melaleuca é uma das plantas aromáticas mais estudadas que existem. Conheça a origem dela, o que a cromatografia do nosso óleo mostra, os usos do óleo essencial e do hidrolato no corpo e nas emoções, e os cuidados que não podem faltar.'
-author: 'Equipe Gota de cura'
+author: 'Equipe Gota de Cura'
 publishedAt: '2026-10-04'
 tags: ['melaleuca', 'tea tree', 'óleos essenciais', 'hidrolatos', 'cromatografia', 'aromaterapia']
 featured: false
@@ -94,7 +94,7 @@ Vale lembrar que esses efeitos vêm da tradição e da experiência de quem usa,
 
 ## Como usar o óleo essencial
 
-![Frasco âmbar de óleo essencial de melaleuca da Gota de cura, de 10 ml, sobre uma pedra clara, entre ramos e flores de melaleuca](/images/blog/melaleuca-tea-tree/oleo-essencial.jpg)
+![Frasco âmbar de óleo essencial de melaleuca da Gota de Cura, de 10 ml, sobre uma pedra clara, entre ramos e flores de melaleuca](/images/blog/melaleuca-tea-tree/oleo-essencial.jpg)
 
 Sempre pensando em diluição:
 
@@ -107,7 +107,7 @@ Sempre pensando em diluição:
 
 ## Como usar o hidrolato
 
-![Frasco âmbar de hidrolato de melaleuca da Gota de cura, de 120 ml, com válvula spray, entre ramos floridos de melaleuca](/images/blog/melaleuca-tea-tree/hidrolato.jpg)
+![Frasco âmbar de hidrolato de melaleuca da Gota de Cura, de 120 ml, com válvula spray, entre ramos floridos de melaleuca](/images/blog/melaleuca-tea-tree/hidrolato.jpg)
 
 O hidrolato de melaleuca pode ser usado puro, sem diluir:
 
@@ -136,8 +136,8 @@ Este texto não substitui uma avaliação individual. **Em caso de dúvida, cons
 - Carson, C. F.; Hammer, K. A.; Riley, T. V. [*Melaleuca alternifolia* (Tea Tree) Oil: a Review of Antimicrobial and Other Medicinal Properties](https://pubmed.ncbi.nlm.nih.gov/16418522/). *Clinical Microbiology Reviews*, 2006.
 - National Center for Complementary and Integrative Health (NCCIH). [Tea Tree Oil](https://www.nccih.nih.gov/health/tea-tree-oil).
 - Encyclopaedia Britannica. [Tea tree oil](https://www.britannica.com/topic/tea-tree-oil).
-- Gota de cura. [Laudo de cromatografia do óleo essencial de *Melaleuca alternifolia*](/cromatografias) (GC-MS).
-- Gota de cura. [Melaleuca: renovação e desprendimento](https://www.youtube.com/watch?v=M73TnpA1hqI) (vídeo).
+- Gota de Cura. [Laudo de cromatografia do óleo essencial de *Melaleuca alternifolia*](/cromatografias) (GC-MS).
+- Gota de Cura. [Melaleuca: renovação e desprendimento](https://www.youtube.com/watch?v=M73TnpA1hqI) (vídeo).
 
 ## Onde encontrar
 
