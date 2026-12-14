@@ -1,0 +1,51 @@
+{
+  "voice_name": "Áudio próprio (lima-2.m4a, Marcelo), cortado em cenas; não usa ElevenLabs",
+  "language": "pt",
+  "lead": 1.5,
+  "gap": 0,
+  "tail": 3.2,
+  "music": "music.mp3",
+  "music_volume": 0.55,
+  "cenas": [
+    {
+      "id": "abertura",
+      "text": "A lima da Pérsia tem um aroma cítrico, delicado, com um frescor que vem das folhas da árvore."
+    },
+    {
+      "id": "sensacao",
+      "text": "Quando eu sinto esse aroma, eu tenho a sensação de respirar mais à vontade e de retomar o dia com mais disposição."
+    },
+    {
+      "id": "aroma",
+      "text": "Na aromaterapia, é essa combinação de frescor, leveza e alegria que eu mais gosto de explorar, essa parte vibracional da planta."
+    },
+    {
+      "id": "protagonista",
+      "text": "E na Gota de Cura, a lima da Pérsia é a protagonista de duas criações."
+    },
+    {
+      "id": "colonia",
+      "text": "A primeira é a água de colônia Raio de Sol, para quem gosta de se perfumar com um cítrico leve e fresco,"
+    },
+    {
+      "id": "plantas",
+      "text": "e ao mesmo tempo recebendo a informação vibracional de várias plantas que vão nessa água de colônia, inclusive o hidrolato de lima da Pérsia."
+    },
+    {
+      "id": "autoastral",
+      "text": "E a segunda é o spray energético Alto Astral. É uma combinação de cítricos, de plantas para trazer uma energia solar mais intensa,"
+    },
+    {
+      "id": "ambiente",
+      "text": "incluindo o hidrolato de lima da Pérsia, para borrifar no ambiente quando bate aquela vontade de renovar o clima da casa."
+    },
+    {
+      "id": "qual",
+      "text": "Qual dos dois combina mais com seu momento de hoje?"
+    },
+    {
+      "id": "fecho",
+      "text": "Gota de Cura, cuidando com amor."
+    }
+  ]
+}

@@ -26,9 +26,10 @@
   .card small { display: block; font-size: 16px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a24112; }
   .card p { font-size: 30px; line-height: 1.4; color: #211c2b; margin-top: 8px; }
 
-  .list { list-style: none; margin-top: 44px; display: flex; flex-direction: column; gap: 26px; }
-  .list li { display: flex; gap: 22px; font-size: 32px; line-height: 1.45; color: #211c2b; }
-  .list li::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; background: #a24112; margin-top: 16px; }
+  .feat { display: flex; flex-direction: column; gap: 22px; margin-top: 44px; }
+  .feat .card { display: flex; align-items: center; gap: 30px; }
+  .ico { flex: none; width: 88px; height: 88px; border-radius: 50%; background: #f3ecff; color: #5d3b97; display: flex; align-items: center; justify-content: center; }
+  .ico svg { width: 44px; height: 44px; }
 </style>
 </head>
 <body>
@@ -36,12 +37,8 @@
   <div class="blob"></div>
   <div class="rule-mark"></div>
   <h1>De manteiga, para um banho mais cremoso</h1>
-  <p class="lead">Sabonetes como o de manteiga de castanha do Pará.</p>
-  <ul class="list">
-    <li>Feitos com azeite de oliva extra virgem.</li>
-    <li>Hidrolatos orgânicos da chácara no lugar da água: melaleuca, lavanda, immortelle e os demais que destilamos.</li>
-    <li>Cada barra é feita à mão.</li>
-  </ul>
+  <p class="lead">Cada manteiga traz um benefício único para a pele.</p>
+  <div class="feat"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div><div><small>Manteiga</small><p>A de castanha do Pará hidrata e nutre, deixando a pele macia.</p></div></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><div><small>Hidrolato da chácara</small><p>Melaleuca, lavanda, immortelle e os demais que destilamos, no lugar da água.</p></div></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><div><small>Feito à mão</small><p>Azeite de oliva extra virgem em cada barra.</p></div></div></div>
   <div class="progress"><span></span><span></span><span></span><span class="active"></span><span></span><span></span></div><img class="mark" src="../../assets/logos/mark.png" alt="">
 </div>
 </body>

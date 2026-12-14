@@ -26,19 +26,20 @@
   .card small { display: block; font-size: 16px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a24112; }
   .card p { font-size: 30px; line-height: 1.4; color: #211c2b; margin-top: 8px; }
 
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
-  .sw { background: #fff; border: 1px solid #dfdce6; border-radius: 24px; padding: 28px 20px 24px; text-align: center; box-shadow: 0 6px 20px rgba(41,25,69,0.10); }
-  .sw i { display: block; width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 18px; box-shadow: inset 0 0 0 2px rgba(33,28,43,0.12); }
-  .sw span { font-family: 'Petrona', serif; font-weight: 600; font-size: 30px; color: #503484; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 40px; }
+  .sw { display: flex; align-items: center; gap: 24px; background: #fff; border: 1px solid #dfdce6; border-radius: 24px; padding: 26px 28px; box-shadow: 0 6px 20px rgba(41,25,69,0.10); }
+  .sw i { flex: none; width: 92px; height: 92px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(33,28,43,0.12); }
+  .sw span { font-family: 'Petrona', serif; font-weight: 600; font-size: 32px; color: #503484; }
+  .sw p { font-size: 21px; line-height: 1.35; color: #54505f; margin-top: 4px; }
 </style>
 </head>
 <body>
 <div class="slide">
   <div class="blob"></div>
   <div class="rule-mark"></div>
-  <h1>De argila, sem perfume de óleo essencial</h1>
-  <p class="lead">O aroma é o do azeite de oliva extra virgem. Quem muda é a argila natural, em seis cores.</p>
-  <div class="grid"><div class="sw"><i style="background:#7f9a73"></i><span>Verde</span></div><div class="sw"><i style="background:#b4553a"></i><span>Vermelha</span></div><div class="sw"><i style="background:#7a5a9a"></i><span>Roxa</span></div><div class="sw"><i style="background:#d8b34a"></i><span>Amarela</span></div><div class="sw"><i style="background:#f1ede6"></i><span>Branca</span></div><div class="sw"><i style="background:#2b2630"></i><span>Preta</span></div></div>
+  <h1>De argila, cada cor com o seu jeito</h1>
+  <p class="lead">Seis argilas naturais, cada uma traz um benefício único para a pele. O aroma é o do azeite.</p>
+  <div class="grid"><div class="sw"><i style="background:#7f9a73"></i><div><span>Verde</span><p>Ajuda a controlar a oleosidade.</p></div></div><div class="sw"><i style="background:#b4553a"></i><div><span>Vermelha</span><p>Toque revigorante para a pele.</p></div></div><div class="sw"><i style="background:#7a5a9a"></i><div><span>Roxa</span><p>Limpa com suavidade e deixa a pele macia.</p></div></div><div class="sw"><i style="background:#d8b34a"></i><div><span>Amarela</span><p>Limpa sem ressecar, com textura macia.</p></div></div><div class="sw"><i style="background:#f1ede6"></i><div><span>Branca</span><p>A mais delicada, para peles sensíveis.</p></div></div><div class="sw"><i style="background:#2b2630"></i><div><span>Preta</span><p>Limpeza profunda, absorve impurezas.</p></div></div></div>
   <div class="progress"><span></span><span></span><span class="active"></span><span></span><span></span><span></span></div><img class="mark" src="../../assets/logos/mark.png" alt="">
 </div>
 </body>

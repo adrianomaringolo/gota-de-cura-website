@@ -2,7 +2,7 @@
 
 > Índice de todos os posts criados. **Atualize este arquivo sempre que criar, publicar ou arquivar um post.**
 >
-> Última atualização: 2026-12-01
+> Última atualização: 2026-12-14
 
 Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produção / revisão · ⚪️ rascunho
 
@@ -28,12 +28,20 @@ Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produ�
 | post-17 | Gotinha de Cura: a linha para os pequenos | 2026-11-04 | Único | `foto-selo` | 1 | 🟢 | Foto da Gotinha de pelúcia com spray Bem soninho, sabonete baby e creme Bem me quer. Sem texto no slide |
 | post-18 | Medicina Tradicional Chinesa: pomadas de moxinha e artemísia | 2026-11-06 | Único | `foto-selo` | 1 | 🟢 | Foto da bancada com potes de pomada e frascos âmbar; faixa 'Medicina Tradicional Chinesa' |
 | post-19 | Breu branco, direto da Amazônia | 2026-11-09 | Único | `foto-selo` | 1 | 🟡 | Foto da resina de breu branco em bandeja de madeira; faixa 'Breu branco' com apoio sobre o hidrolato disponível |
-| post-20 | Um spray para cada momento | 2026-11-11 | Único | `foto-selo` | 1 | 🟡 | Foto da fileira de sprays (Relaxamento, Prosperidade, Respire bem); faixa no rodapé. Há duas pessoas desfocadas ao fundo |
+| post-20 | Um spray para cada momento | 2026-11-11 | Único | `foto-selo` | 1 | 🟢 | Foto da fileira de sprays (Relaxamento, Prosperidade, Respire bem); faixa no rodapé. Há duas pessoas desfocadas ao fundo |
 | post-21 | Laranja sanguínea: origem, a cor que vem do frio e como usar o hidrolato | 2026-11-10 | Único | `chamada-blog` | 1 | 🟢 | Chamada para o post do blog de 07/11, com o título do próprio post. Foto de capa é o hero do blog (1200×500, ampliada: fica um pouco macia) |
-| post-22 | Vale-presente para o fim de ano | 2026-12-02 | Único | `foto-e-titulo` | 1 | 🟡 | Nível 3. Produto — 'Vale que cuida', vale-presente no site ou na loja; foto real dos vales impressos inteira (sem corte) com título Fraunces e selo 'Presente'. Link /vales só na legenda |
-| post-23 | Presente que cuida: três ideias para três perfis | 2026-12-09 | Carrossel | `lista-ilustrada` | 5 | 🟡 | Produto — banho (sabonete e sais), rotina (sprays) e os pequenos (Gotinha de Cura); fecho com o vale-presente |
-| post-24 | Três sabonetes, três peles | 2026-12-11 | Carrossel | `carrossel-educativo` | 6 | 🟡 | Produto — as linhas com óleos essenciais, de argila e de manteiga, e como escolher. Capa é colagem das imagens de categoria |
+| post-22 | Vale-presente para o fim de ano | 2026-12-02 | Único | `foto-e-titulo` | 1 | 🟢 | Nível 3. Produto — 'Vale que cuida', vale-presente no site ou na loja; foto real dos vales impressos inteira (sem corte) com título Fraunces e selo 'Presente'. Link /vales só na legenda |
+| post-23 | Presente que cuida: três ideias para três perfis | 2026-12-09 | Carrossel | `lista-ilustrada` | 5 | 🟢 | Produto — banho (sabonete e sais), rotina (sprays) e os pequenos (Gotinha de Cura); fecho com o vale-presente |
+| post-24 | Três sabonetes, três peles | 2026-12-11 | Carrossel | `carrossel-educativo` | 6 | 🔵 | Produto — as linhas com óleos essenciais, de argila e de manteiga, e como escolher. Capa é colagem das imagens de categoria |
 | post-25 | Do canteiro ao frasco | 2026-12-23 | Carrossel | `bastidores` | 6 | 🟡 | Bastidores — canteiro, destilação e frasco na Chácara da Mãe Luzia; convite para /visitas. Fotos de public/images/visit (24, 14, 18, 17) |
+| post-29 | Spray Prosperidade: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
+| post-30 | Spray Aconchego: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
+| post-31 | Spray Alto Astral: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
+| post-32 | Spray Relaxamento: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
+| post-33 | Spray Concentração: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
+| post-34 | Spray Limpeza: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
+| post-35 | Spray Respire bem: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🔵 Revisão | Sprays / Natal |
+| post-36 | Sprays energéticos para todos os momentos | 2026-12-14 | Único (2160×1350) | grade avulsa | 1 | 🔵 Revisão | Sprays / Natal |
 > Todos os posts usam **1080×1350** (formato padrão do feed).
 
 ---
@@ -180,6 +188,53 @@ Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produ�
 - **Slide único** 1080×1350 (`chamada-blog`): `hero.jpg` do post (frasco âmbar com spray sobre bandeja de madeira e capim seco) na parte de cima, dissolvendo no fundo `#291945`. Logo (de `assets/logos/`) e handle no topo, selo "Novo no blog", título do post com a segunda parte ("guia de usos no dia a dia") em itálico `#f0c8ae` e CTA para `gotadecura.com.br/blog`.
 - **Legenda e hashtags:** em `meta.json` e no `output/post-14/caption.md`. Enquadra óleo essencial e hidrolato como resultados da mesma destilação.
 - **Status:** 🔵 aguardando revisão antes de publicar.
+
+---
+
+### post-26 — Passe na loja e sinta o aroma
+
+- **Carrossel** 1080×1350 (5 slides, `bastidores` adaptado à loja de Campinas): capa com a loja e o endereço; três cenas (hidrolatos, óleos e sabonetes, sprays e tinturas); fecho "Presente que cuida de quem recebe" com endereço, horário e botão `gotadecura.com.br`. O fecho aponta para o site, não para `/visitas` (que é da chácara).
+- **Status:** 🔵 aguardando revisão antes de publicar.
+
+### post-27 — Gotinha à sua espera
+
+- **Slide único** (`foto-selo`, com faixa): Gotinhas, Bom Soninho e vales-presente na prateleira da loja. **Status:** 🔵 aguardando revisão.
+
+### post-28 — Cada frasco, uma planta
+
+- **Slide único** (`foto-selo`, com faixa): fileira de tinturas de 30 ml. **Status:** 🔵 aguardando revisão.
+
+### post-29 — Spray Prosperidade: presente de Natal
+
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Prosperidade, sangrado, em cenário de Natal com laranja, canela e lanterna. **Status:** 🔵 aguardando revisão.
+
+### post-30 — Spray Aconchego: presente de Natal
+
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Aconchego, sangrado, com camomila, lavanda e vela. **Status:** 🔵 aguardando revisão.
+
+### post-31 — Spray Alto Astral: presente de Natal
+
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Alto Astral, sangrado, com laranja, limão, alecrim e hortelã. **Status:** 🔵 aguardando revisão.
+
+### post-32 — Spray Relaxamento: presente de Natal
+
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Relaxamento, sangrado, com lavanda, camomila e lua na janela. **Status:** 🔵 aguardando revisão.
+
+### post-33 — Spray Concentração: presente de Natal
+
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Concentração, sangrado, em mesa de estudo com limão, hortelã e alecrim. **Status:** 🔵 aguardando revisão.
+
+### post-34 — Spray Limpeza: presente de Natal
+
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Limpeza, sangrado, com flor de lótus, cristal e vela. **Status:** 🔵 aguardando revisão.
+
+### post-35 — Spray Respire bem: presente de Natal
+
+- **Slide único** (`foto-estudio`, com véu no canto do logo): Spray Respire bem, sangrado, com eucalipto, hortelã, limão e alecrim. **Status:** 🔵 aguardando revisão.
+
+### post-36 — Sprays energéticos para todos os momentos
+
+- **Slide único** horizontal (2160×1350): grade dos posts 29 a 35 e um quadro branco com a gota e a frase da coleção. **Status:** 🔵 aguardando revisão.
 
 ---
 

@@ -34,6 +34,7 @@ previews e tabela de sugestão). A skill pergunta qual usar antes de desenhar.
 | `ficha-da-planta` | Planta do catálogo em destaque (carrossel ou único). |
 | `ficha-do-produto` | Produto pronto que não é uma planta só (sabonete, pomada, Gotinha). |
 | `foto-selo` | Slide único com a foto sangrada e o selo da gota (sem círculo) no canto; texto só em faixa curta opcional. |
+| `foto-estudio` | Foto de estúdio do produto (refeita com IA), sangrada, com o logo branco no canto superior direito e sem texto. |
 | `foto-em-moldura` | Nível 2. Foto que não pode ser cortada, inteira numa moldura de papel inclinada com legenda curta. |
 | `foto-e-titulo` | Nível 3. Foto inteira (qualquer proporção), borda ondulada e título gigante em Fraunces com uma palavra em contorno. |
 | `foto-dupla` | Nível 3. Duas fotos inteiras em cartões inclinados, com rótulos, selo de seta e título em Fraunces. |
@@ -169,6 +170,8 @@ Fonte da identidade: `marca/MARCA.md` (manual da marca). Os logos em vetor (`log
     no logo, senão ele estica e distorce.
   - Capa e fecho são slides escuros: aplique `filter: brightness(0) invert(1)` para deixar o
     logo branco sólido. Em slide claro, use o logo sem filtro.
+  - **Exceção `foto-estudio`**: `assets/logos/logo-linhas-branco.png` (gota em linhas), no canto superior direito,
+    `width: 418px`, sem filtro e sem handle.
   - Nos slides de conteúdo **não** vai logo: a assinatura ali é o rule-mark + a gota no canto.
 - **Gota** (assinatura dos slides de conteúdo do carrossel, no lugar do handle):
   `assets/logos/mark.png`, referenciado por path relativo.

@@ -25,6 +25,7 @@ Cada template tem um `.md` nesta pasta e previews em `previews/<id>/`.
 | `ficha-da-planta` | [Ficha da planta](ficha-da-planta.md) | Lançamento ou apresentação de uma planta do catálogo, com nome popular e científico em destaque. | Carrossel 4–5 **ou** único | Exige foto da planta | 1 · Base |
 | `ficha-do-produto` | [Ficha do produto](ficha-do-produto.md) | Apresentar um produto pronto que não é uma planta só (sabonete, pomada, spray, Gotinha), com o que é e como usar. | Carrossel 4–5 **ou** único | Exige foto do produto | 1 · Base |
 | `foto-selo` | [Foto com selo](foto-selo.md) | Uma foto forte que se explica sozinha (Gotinha com os produtos, banca, canteiro), com o selo da gota (sem círculo) no canto e, se precisar, uma frase curta no rodapé. | Único | Exige 1 foto vertical | 1 · Base |
+| `foto-estudio` | [Foto de estúdio](foto-estudio.md) | Produto em foto de estúdio refeita com IA, sangrada, com o logo branco no canto superior direito. | Único | Exige 1 foto de estúdio 4:5 sem logo | 1 · Base |
 | `foto-em-moldura` | [Foto em moldura](foto-em-moldura.md) | Uma foto que não pode ser cortada (vale, rótulo, mesa, objeto), mostrada inteira numa moldura de papel inclinada com legenda curta. | Único | Exige 1 foto, sem corte | 2 · Expressivo |
 | `foto-e-titulo` | [Foto e título](foto-e-titulo.md) | Foto inteira (qualquer proporção, sobre cópia desfocada), borda ondulada e título gigante em Fraunces com uma palavra em contorno. | Único | Exige 1 foto, sem corte | 3 · Ousado |
 | `foto-dupla` | [Foto dupla](foto-dupla.md) | Duas fotos inteiras em cartões inclinados com rótulos, selo de seta e título em Fraunces: antes e depois, canteiro e frasco, planta e produto. | Único | Exige 2 fotos, sem corte | 3 · Ousado |
@@ -74,6 +75,10 @@ Cada template tem um `.md` nesta pasta e previews em `previews/<id>/`.
 |---|---|---|
 | ![](previews/foto-em-moldura/slide-01.png) | ![](previews/foto-e-titulo/slide-01.png) | ![](previews/foto-dupla/slide-01.png) |
 
+| `foto-estudio` |
+|---|
+| ![](previews/foto-estudio/slide-01.png) |
+
 ---
 
 ## Sugestão automática
@@ -92,6 +97,7 @@ Sinais no pedido que apontam para um template. É só **sugestão**: a skill sem
 | "bastidores", "dia de destilação", "colheita", "visita guiada", "como é feito", fotos da chácara | `bastidores` |
 | "mito", "verdade", "é verdade que", "será que", crença comum | `mito-ou-verdade` |
 | "receita", "como fazer", "passo a passo curto", "cubos de gelo", "spray caseiro", uso do hidrolato em até 3 passos | `receita-rapida` |
+| "foto de estúdio", "refeita com IA", produto em cenário montado | `foto-estudio` |
 | "só a foto", "foto sozinha", "foto com o selo", foto forte que dispensa texto | `foto-selo` |
 | foto vertical da chácara, "convite", "uma manhã na chácara", "planta da estação" com título curto | `janela-em-arco` |
 | "foto inteira", "sem cortar", "vale", "rótulo", "cartão", "bilhete", objeto fotografado, "lembrança" com legenda curta | `foto-em-moldura` |

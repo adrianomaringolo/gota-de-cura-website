@@ -20,6 +20,7 @@ Crédito para a legenda: "Música: Chinese Restaurant Background 7, de Sascha En
 - `reel-04` (hidrolato de laranja sanguínea): Forest Mist Whispers
 - `story-03` (Dia Mundial da Gentileza): Forest Mist Whispers
 - `reel-05` (Lima da Pérsia, a alegria que permanece): Forest Mist Whispers
+- `reel-06` (Lima da Pérsia, Raio de Sol e Autoastral): Forest Mist Whispers
 
 ## Piano emocional (Mixkit, licença livre, sem crédito obrigatório)
 

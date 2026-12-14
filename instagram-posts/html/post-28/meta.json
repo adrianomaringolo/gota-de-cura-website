@@ -1,0 +1,32 @@
+{
+  "title": "Cada frasco, uma planta",
+  "date": "2026-12-11",
+  "postedAt": "2026-12-11",
+  "status": "postado",
+  "type": "single",
+  "template": "foto-selo",
+  "format": "1080x1350",
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "title": "Tinturas",
+      "description": "Foto sangrada da fileira de tinturas de 30 ml, selo da gota e faixa \"Cada frasco, uma planta\""
+    }
+  ],
+  "caption": "🌿 Cada frasco, uma planta: limoneto, guaco, mil-folhas e muitas outras, em tinturas de 30 ml.\n\n🧪 Tintura é um extrato alcoólico da planta, feito de forma artesanal com plantas e ingredientes selecionados para manter as propriedades que cada uma tem a oferecer.\n\n📍 Na loja, em Campinas (Rua José Paulino, 1916), você olha de perto e escolhe com calma.\n\n🛒 Ou veja o catálogo em gotadecura.com.br (link na bio).\n\nGota de Cura, cuidando com amor 💖",
+  "tags": [
+    "produto",
+    "tinturas"
+  ],
+  "hashtags": [],
+  "revisions": [
+    {
+      "note": "Escreva sobre as tinturas aqui, não precisa falar sobre QR code",
+      "requestedAt": "2026-12-08T23:30",
+      "requestedBy": "admin",
+      "resolvedAt": "2026-12-08T23:35",
+      "resolvedTo": "pendente"
+    }
+  ],
+  "revisionCount": 1
+}

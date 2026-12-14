@@ -1,0 +1,42 @@
+{
+  "title": "Passe na loja e sinta o aroma",
+  "date": "2026-12-09",
+  "status": "aprovado",
+  "type": "carousel",
+  "template": "bastidores",
+  "format": "1080x1350",
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "title": "Capa",
+      "description": "Foto da loja (cena-01): 'Passe na loja e sinta o aroma', carimbo com o endereço"
+    },
+    {
+      "file": "slide-02.html",
+      "title": "Cena: hidrolatos",
+      "description": "Prateleiras de hidrolatos e óleos"
+    },
+    {
+      "file": "slide-03.html",
+      "title": "Cena: óleos e sabonetes",
+      "description": "Expositores de óleo essencial e sabonetes"
+    },
+    {
+      "file": "slide-04.html",
+      "title": "Cena: sprays e tinturas",
+      "description": "Sprays, tinturas e mimos"
+    },
+    {
+      "file": "slide-05.html",
+      "title": "Fecho",
+      "description": "Presente que cuida; endereço, horário e botão gotadecura.com.br"
+    }
+  ],
+  "caption": "🌿 Passe na nossa loja e sinta o aroma.\n\nAqui você abre os frascos, cheira com calma e conversa com quem conhece cada produto: hidrolatos, óleos essenciais, sabonetes artesanais, sprays e tinturas.\n\n🎁 Fim de ano é hora de presentear: tem vale-presente, a linha Gotinha de Cura e mimos para o banho e para a casa.\n\n📍 Rua José Paulino, 1916, Campinas\n🕘 Segunda a sexta, das 9h às 17h · Sábado, das 8h às 17h\n\n💜 Toda a renda sustenta os trabalhos assistenciais da Morada Espírita Prof. Lairi Hans.\n\n🛒 Prefere de casa? Veja tudo em gotadecura.com.br (link na bio).\n\nGota de Cura, cuidando com amor 💖",
+  "tags": [
+    "produto",
+    "loja",
+    "fim de ano"
+  ],
+  "hashtags": []
+}

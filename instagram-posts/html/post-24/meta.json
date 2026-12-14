@@ -18,12 +18,12 @@
     {
       "file": "slide-03.html",
       "title": "De argila",
-      "description": "Grade com as seis argilas; aroma do azeite, sem óleos essenciais"
+      "description": "Seis argilas em cartões com cor e benefício de cada uma; aroma do azeite, sem óleos essenciais"
     },
     {
       "file": "slide-04.html",
       "title": "De manteiga",
-      "description": "Lista: azeite extra virgem, hidrolatos da chácara, feito à mão"
+      "description": "Cartões com ícone: manteiga que hidrata, hidrolatos da chácara, feito à mão com azeite extra virgem"
     },
     {
       "file": "slide-05.html",
@@ -36,10 +36,21 @@
       "description": "gotadecura.com.br e nota da Morada"
     }
   ],
-  "caption": "🧼 Três linhas de sabonete artesanal, três jeitos de cuidar do banho:\n\n🌿 Com óleos essenciais: aroma de planta, como o de alecrim, feito com hidrolato no lugar da água.\n\n🏺 De argila: sem óleo essencial, só o aroma do azeite de oliva extra virgem e a argila natural, em seis cores.\n\n🥥 De manteiga: cremoso, com hidrolatos orgânicos destilados na chácara.\n\nTodos feitos à mão, com azeite de oliva extra virgem. Qual é o seu? 👇\n\n🛒 Acesse e faça sua reserva em gotadecura.com.br!\n\nGota de Cura, cuidando com amor 💖",
+  "caption": "🧼 Três linhas de sabonete artesanal, três jeitos de cuidar do banho:\n\n🌿 Com óleos essenciais: aroma de planta, como o de alecrim, feito com hidrolato no lugar da água.\n\n🏺 De argila: sem óleo essencial, só o aroma do azeite de oliva extra virgem. São seis argilas naturais (verde, vermelha, roxa, amarela, branca e preta) e cada uma traz um benefício único para a pele.\n\n🥥 De manteiga: cremoso, com manteigas que hidratam e nutrem a pele e hidrolatos orgânicos destilados na chácara.\n\nTodos feitos à mão, com azeite de oliva extra virgem. Qual é o seu? 👇\n\n🛒 Acesse e faça sua reserva em gotadecura.com.br!\n\nGota de Cura, cuidando com amor 💖",
   "tags": [
     "produto",
     "sabonetes"
   ],
-  "hashtags": []
+  "hashtags": [],
+  "revisions": [
+    {
+      "note": "Deixe os slides mais visuais, adicione que cada argila e manteiga traz beneficios unicos para a pele",
+      "requestedAt": "2026-12-04T10:09",
+      "requestedBy": "admin",
+      "resolvedAt": "2026-12-08T23:34",
+      "resolvedTo": "pendente"
+    }
+  ],
+  "revisionCount": 1,
+  "revisedAt": "2026-12-08T23:34"
 }

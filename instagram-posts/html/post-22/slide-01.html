@@ -13,30 +13,29 @@
   .display { font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 800; letter-spacing: -0.04em; }
   .outline { color: transparent; -webkit-text-stroke: 3px #f0c8ae; }
 
-  .photo { position: absolute; top: 0; left: 0; right: 0; height: 770px; overflow: hidden; }
-  .photo .bg { position:absolute; inset:-40px; width:calc(100% + 80px); height:calc(100% + 80px); object-fit:cover; filter: blur(28px) brightness(0.9); }
-  .photo .fg { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
-  .sticker { position: absolute; top: 70px; right: 70px; width: 190px; height: 190px; border-radius: 50%; background: #cd632d; color: #291945;
-    display: grid; place-items: center; transform: rotate(-10deg); font-size: 27px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  .photo { position: absolute; top: 0; left: 0; right: 0; height: 650px; overflow: hidden; }
+  .photo .fg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+  .sticker { position: absolute; top: 60px; right: 60px; width: 210px; height: 210px; border-radius: 50%; background: #cd632d; color: #291945;
+    display: grid; place-items: center; transform: rotate(-10deg); font-size: 31px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
     box-shadow: 0 10px 30px rgba(41,25,69,0.40); }
-  .wave { position: absolute; top: 676px; left: 0; width: 1080px; height: 96px; }
-  .block { position: absolute; left: 0; right: 0; top: 770px; bottom: 0; background: #503484; padding: 20px 88px 0; }
-  h1 { font-size: 124px; line-height: 0.92; color: #fff; }
+  .wave { position: absolute; top: 556px; left: 0; width: 1080px; height: 96px; }
+  .block { position: absolute; left: 0; right: 0; top: 650px; bottom: 0; background: #503484; padding: 14px 80px 0; }
+  h1 { font-size: 158px; line-height: 0.9; color: #fff; }
   h1 em { font-style: italic; font-weight: 700; }
-  .lead { font-size: 28px; line-height: 1.45; color: rgba(255,255,255,0.84); margin-top: 22px; max-width: 34ch; }
+  .lead { font-size: 38px; line-height: 1.32; color: rgba(255,255,255,0.92); margin-top: 22px; max-width: 860px; }
   .foot { position: absolute; left: 88px; right: 88px; bottom: 60px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { width: 250px; height: auto; filter: brightness(0) invert(1); }
-  .handle { font-size: 20px; color: rgba(255,255,255,0.8); } .handle em { font-style: normal; color: #dacbf9; }
+  .logo { width: 270px; height: auto; filter: brightness(0) invert(1); }
+  .handle { font-size: 24px; color: rgba(255,255,255,0.8); } .handle em { font-style: normal; color: #dacbf9; }
 </style>
 </head>
 <body>
 <div class="slide">
-  <div class="photo"><img class="bg" src="foto.jpg" alt=""><img class="fg" src="foto.jpg" alt="Vales-presente Gota de Cura sobre a prateleira da loja"></div>
+  <div class="photo"><img class="fg" src="foto.jpg" alt="Vales-presente Gota de Cura sobre a prateleira da loja"></div>
   <svg class="wave" viewBox="0 0 1080 96" preserveAspectRatio="none"><path d="M0 52 C 160 6 340 6 520 46 S 900 98 1080 34 L1080 96 L0 96 Z" fill="#503484"/></svg>
   <div class="sticker">Presente</div>
   <div class="block">
     <h1 class="display">Vale que<br><em class="outline">cuida</em></h1>
-    <p class="lead">Resgate no site ou na loja.</p>
+    <p class="lead">Vales de 40, 50, 60 e 100 reais, disponíveis para compra na loja e uso na própria loja ou pelo site.</p>
     <div class="foot">
       <img class="logo" src="../../assets/logos/logo.png" alt="Gota de Cura">
       <div class="handle"><em>@</em>gotadecura_artesanais</div>

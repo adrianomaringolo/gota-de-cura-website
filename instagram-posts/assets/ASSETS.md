@@ -11,6 +11,7 @@ migrados.
 | Arquivo | O que é | Quando usar | Notas de uso |
 |---|---|---|---|
 | `logos/logo.png` | Lockup completo (gota + "gota de cura" + "Cuidando com amor", 1641×535) | Capa, fecho e post único | Fixe só a largura (300px na capa). Em fundo escuro: `filter: brightness(0) invert(1)` |
+| `logos/logo-linhas-branco.png` | Lockup branco com a gota em linhas (570×191, fundo transparente) | Canto superior direito das fotos de estúdio (template `foto-estudio`) | 418px de largura, sem filtro. Só sobre fundo de tom médio ou escuro |
 | `logos/mark.png` | Só a gota | Canto dos slides de conteúdo do carrossel | 52px de largura. Sobre foto escura: `filter: brightness(0) invert(1)` |
 | `images/flag-br.svg` | Bandeira do Brasil simplificada (proporção 20×14, sem faixa e estrelas) | Português / Brasil, em posts sobre idioma | Cores reais fixas: vai por `<img>`. Cantos arredondados no container |
 | `images/flag-us.svg` | Bandeira dos EUA simplificada (proporção 19×10, sem estrelas) | Inglês, em posts sobre idioma (o site usa inglês americano) | Cores reais fixas: vai por `<img>`. Cantos arredondados no container |

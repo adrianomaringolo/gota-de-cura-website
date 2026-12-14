@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 675px; overflow: hidden; background: #ffffff; }
+  .slide { display: grid; grid-template-columns: repeat(4, 270px); grid-template-rows: repeat(2, 337.5px); }
+  .cell { position: relative; overflow: hidden; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* mesmo véu e logo do template foto-estudio, em 1/4 */
+  .veu { position: absolute; top: 0; right: 0; width: 205px; height: 110px;
+    background: radial-gradient(ellipse 100% 100% at top right, rgba(48,28,12,0.62) 0%, rgba(48,28,12,0.48) 35%, rgba(48,28,12,0) 72%); }
+  .logo { position: absolute; top: 4.5px; right: 6px; width: 104.5px; }
+  .texto { background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 18px; text-align: center; font-family: 'Petrona', serif; }
+  .texto img { width: 62px; margin-bottom: 18px; }
+  .texto h1 { font-weight: 600; font-size: 29px; line-height: 1.12; letter-spacing: -0.02em; color: #503484; }
+  .texto p { font-style: italic; font-weight: 500; font-size: 19px; line-height: 1.3; color: #a24112; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="cell"><img class="photo" src="../post-29/foto.jpg" alt="Spray Prosperidade"><div class="veu"></div><img class="logo" src="../../assets/logos/logo-linhas-branco.png" alt=""></div>
+  <div class="cell"><img class="photo" src="../post-30/foto.jpg" alt="Spray Aconchego"><div class="veu"></div><img class="logo" src="../../assets/logos/logo-linhas-branco.png" alt=""></div>
+  <div class="cell"><img class="photo" src="../post-31/foto.jpg" alt="Spray Alto Astral"><div class="veu"></div><img class="logo" src="../../assets/logos/logo-linhas-branco.png" alt=""></div>
+  <div class="cell"><img class="photo" src="../post-32/foto.jpg" alt="Spray Relaxamento"><div class="veu"></div><img class="logo" src="../../assets/logos/logo-linhas-branco.png" alt=""></div>
+  <div class="cell"><img class="photo" src="../post-33/foto.jpg" alt="Spray Concentração"><div class="veu"></div><img class="logo" src="../../assets/logos/logo-linhas-branco.png" alt=""></div>
+  <div class="cell"><img class="photo" src="../post-34/foto.jpg" alt="Spray Limpeza"><div class="veu"></div><img class="logo" src="../../assets/logos/logo-linhas-branco.png" alt=""></div>
+  <div class="cell"><img class="photo" src="../post-35/foto.jpg" alt="Spray Respire bem"><div class="veu"></div><img class="logo" src="../../assets/logos/logo-linhas-branco.png" alt=""></div>
+  <div class="cell texto">
+    <img src="../../assets/logos/mark.png" alt="">
+    <h1>Sprays energéticos<br>Gota de Cura,</h1>
+    <p>para todos os momentos</p>
+  </div>
+</div>
+</body>
+</html>
