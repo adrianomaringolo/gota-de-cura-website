@@ -1,0 +1,47 @@
+{
+  "title": "Um presente, um desejo: ideias de Natal",
+  "date": "2026-12-14",
+  "type": "carousel",
+  "template": "lista-ilustrada",
+  "format": "1080x1350",
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "title": "Capa",
+      "description": "Mesa de Natal com vela e tangerinas: \"Um presente, um desejo\""
+    },
+    {
+      "file": "slide-02.html",
+      "title": "Prosperidade",
+      "description": "Spray Prosperidade (ícone sprout)"
+    },
+    {
+      "file": "slide-03.html",
+      "title": "Alegria",
+      "description": "Spray Alto Astral e Hidrolato de Laranja Sanguínea (ícone sun)"
+    },
+    {
+      "file": "slide-04.html",
+      "title": "Aconchego",
+      "description": "Spray Aconchego (ícone house)"
+    },
+    {
+      "file": "slide-05.html",
+      "title": "Renovação",
+      "description": "Spray Limpeza e colônia Raio de Sol (ícone wind)"
+    },
+    {
+      "file": "slide-06.html",
+      "title": "Fecho",
+      "description": "Chamada para o artigo em gotadecura.com.br/blog"
+    }
+  ],
+  "caption": "🎄 Neste Natal, que desejo vai junto com o seu presente?\n\n🌱 Prosperidade: Spray Prosperidade.\n☀️ Alegria: Spray Alto Astral e Hidrolato de Laranja Sanguínea.\n🏡 Aconchego: Spray Aconchego, para a reunião em família.\n🍃 Renovação: Spray Limpeza e colônia Raio de Sol.\n\n📖 No blog tem a lista completa, com lembrancinhas e vale-presente. O link está na bio.\n\n🛒 Acesse e faça sua reserva em gotadecura.com.br!\n\nGota de Cura, cuidando com amor 💖",
+  "tags": [
+    "produto",
+    "natal",
+    "blog",
+    "presente"
+  ],
+  "hashtags": []
+}

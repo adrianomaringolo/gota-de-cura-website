@@ -42,6 +42,7 @@ Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produ�
 | post-34 | Spray Limpeza: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🟡 | Sprays / Natal |
 | post-35 | Spray Respire bem: presente de Natal | 2026-12-14 | Único | `foto-estudio` | 1 | 🟡 | Sprays / Natal |
 | post-36 | Sprays energéticos para todos os momentos | 2026-12-14 | Único | grade avulsa | 1 | 🟡 | Sprays / Natal |
+| post-37 | Um presente, um desejo: ideias de Natal | 2026-12-14 | Carrossel | `lista-ilustrada` | 6 | 🔵 Revisão | Sprays / Natal / chamada do blog |
 > Todos os posts usam **1080×1350** (formato padrão do feed).
 
 ---
@@ -235,6 +236,10 @@ Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produ�
 ### post-36 — Sprays energéticos para todos os momentos
 
 - **Slide único** (grade 3×3): os posts 29 a 35 e um quadro branco com a gota e a frase da coleção. **Status:** 🟡 aprovado.
+
+### post-37 — Um presente, um desejo: ideias de Natal
+
+- **Carrossel** 1080×1350 (6 slides, `lista-ilustrada`): capa com mesa de Natal (Pexels 5618155); prosperidade, alegria, aconchego e renovação; fecho para gotadecura.com.br/blog. **Publicar depois do artigo estar no ar.** **Status:** 🔵 aguardando revisão.
 
 ---
 
