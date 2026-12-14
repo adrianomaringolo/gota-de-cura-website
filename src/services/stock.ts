@@ -19,7 +19,7 @@ const ordersRef = collection(db, 'orders')
 const movementsRef = (productId: string) =>
   collection(db, 'products', productId, 'stockMovements')
 
-export type StockKind = Exclude<StockMovement['type'], 'adjustment'>
+export type StockKind = Extract<StockMovement['type'], 'withdrawal' | 'return'>
 
 const describe = (kind: StockKind, lines: StockLine[]) =>
   `${kind === 'withdrawal' ? 'Retirada de produtos do estoque' : 'Devolução de produtos ao estoque'}: ${lines
@@ -103,6 +103,42 @@ export const StockService = {
         userName,
         createdAt: new Date().toISOString(),
       } satisfies Omit<StockMovement, 'id'>)
+    })
+  },
+
+  /**
+   * Takes the products of an imported exit report out of stock. One transaction
+   * and one timestamp, so the report shows as a single card in the history.
+   */
+  async registerOutput(lines: Omit<StockLine, 'name'>[]): Promise<void> {
+    // A product listed twice in the report leaves stock once, with the total.
+    const totals = new Map<string, number>()
+    for (const { id, quantity } of lines) {
+      if (quantity > 0) totals.set(id, (totals.get(id) ?? 0) + quantity)
+    }
+    if (totals.size === 0) throw new Error('Nenhum produto informado')
+
+    const userName = UsersService.getStoredUser()?.name ?? '—'
+    const now = new Date().toISOString()
+
+    await runTransaction(db, async (tx) => {
+      const entries = [...totals]
+      const snaps = await Promise.all(entries.map(([id]) => tx.get(doc(productsRef, id))))
+
+      entries.forEach(([id, quantity], index) => {
+        const snap = snaps[index]
+        if (!snap.exists()) throw new Error(`Produto não encontrado: ${id}`)
+        const balance = Math.max(0, (Number(snap.data().amount) || 0) - quantity)
+
+        tx.update(snap.ref, { amount: balance })
+        tx.set(doc(movementsRef(id)), {
+          type: 'output',
+          quantity,
+          balanceAfter: balance,
+          userName,
+          createdAt: now,
+        } satisfies Omit<StockMovement, 'id'>)
+      })
     })
   },
 

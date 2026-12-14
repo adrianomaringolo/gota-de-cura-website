@@ -12,7 +12,7 @@ export interface StockHistoryGroup {
   /** Oldest and newest instant in the group; equal except for adjustments. */
   startedAt: string
   createdAt: string
-  /** Absent on adjustments. */
+  /** Absent on adjustments and report exits. */
   orderNumber?: number
   /** Oldest first. */
   lines: StockMovementEntry[]

@@ -4,7 +4,13 @@ import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
-import { AlertTriangle, Copy, FileSpreadsheet, Loader2 } from 'lucide-react'
+import {
+  AlertTriangle,
+  ClipboardList,
+  Copy,
+  FileSpreadsheet,
+  Loader2,
+} from 'lucide-react'
 import {
   DataTable,
   Tabs,
@@ -15,6 +21,7 @@ import {
 } from 'buildgrid-ui'
 import { ActionMenu } from '@/components/admin/ActionMenu'
 import { AdminHeading, Panel } from '@/components/admin/AdminUI'
+import { OutputReportDialog } from '@/components/admin/OutputReportDialog'
 import { StockHistoryDialog } from '@/components/admin/StockHistoryDialog'
 import {
   formatStockChange,
@@ -61,6 +68,7 @@ export default function AdminProductsPage() {
   const [type, setType] = useState('all')
   const [exporting, setExporting] = useState(false)
   const [savingId, setSavingId] = useState<string | null>(null)
+  const [importing, setImporting] = useState(false)
   const [historyOf, setHistoryOf] = useState<ProductItem | null>(null)
   const [history, setHistory] = useState<StockMovementEntry[] | null>(null)
   const [tab, setTab] = useState('produtos')
@@ -325,6 +333,12 @@ export default function AdminProductsPage() {
                 variant="button"
                 items={[
                   {
+                    label: 'Importar relatório de saída',
+                    icon: <ClipboardList className="h-4 w-4" aria-hidden="true" />,
+                    onSelect: () => setImporting(true),
+                    disabled: !products,
+                  },
+                  {
                     label: exporting ? 'Exportando…' : 'Exportar para Excel',
                     icon: <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />,
                     onSelect: exportToExcel,
@@ -475,6 +489,16 @@ export default function AdminProductsPage() {
       </Tabs>
 
       <StockHistoryDialog product={historyOf} onClose={() => setHistoryOf(null)} />
+
+      <OutputReportDialog
+        open={importing}
+        products={products ?? []}
+        onClose={() => setImporting(false)}
+        onImported={() => {
+          void load()
+          void loadHistory(rangeDays)
+        }}
+      />
     </>
   )
 }

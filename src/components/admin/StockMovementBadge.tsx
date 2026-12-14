@@ -5,6 +5,7 @@ const KINDS = {
   withdrawal: { label: 'Retirada', tone: 'warning' },
   return: { label: 'Devolução', tone: 'positive' },
   adjustment: { label: 'Ajuste', tone: 'neutral' },
+  output: { label: 'Saída', tone: 'terra' },
 } as const
 
 export function StockMovementBadge({ type }: { type: StockMovement['type'] }) {
@@ -16,6 +17,6 @@ export const formatStockChange = ({
   type,
   quantity,
 }: Pick<StockMovement, 'type' | 'quantity'>) => {
-  const change = type === 'withdrawal' ? -quantity : quantity
+  const change = type === 'withdrawal' || type === 'output' ? -quantity : quantity
   return change < 0 ? `−${-change}` : `+${change}`
 }
