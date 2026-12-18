@@ -2,17 +2,85 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
-import { AdminHeading, StatValue } from '@/components/admin/AdminUI'
+import toast from 'react-hot-toast'
+import { AlertTriangle, Copy } from 'lucide-react'
+import { AdminHeading, Panel, StatValue } from '@/components/admin/AdminUI'
+import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Feedback'
 import { useLoggedUser } from '@/lib/hooks'
 import { visibleSections } from '@/lib/admin-nav'
 import { computeOrderKpis, formatDuration, formatPercent } from '@/lib/order-kpis'
-import type { Order } from '@/lib/types'
+import type { Order, ProductItem } from '@/lib/types'
 import { OrdersService } from '@/services/orders'
+import { ProductsService } from '@/services/products'
 import { TestimonyService, testimonyStatus } from '@/services/testimony'
 
 /** How many of the latest orders the KPIs are computed over. */
 const KPI_WINDOW = 50
+
+/** Stock below this many units shows up here. */
+const LOW_STOCK = 5
+
+function LowStockPanel() {
+  const [products, setProducts] = useState<ProductItem[] | null>(null)
+
+  useEffect(() => {
+    ProductsService.getProducts()
+      .then(setProducts)
+      .catch(() => setProducts([]))
+  }, [])
+
+  const lowStock = useMemo(
+    () =>
+      (products ?? [])
+        .filter((product) => (product.amount ?? 0) < LOW_STOCK)
+        .sort(
+          (a, b) =>
+            (a.amount ?? 0) - (b.amount ?? 0) || a.name.localeCompare(b.name, 'pt-BR'),
+        ),
+    [products],
+  )
+
+  const copyList = () => {
+    const text = lowStock
+      .map((product) => `- ${product.amount ?? 0} - ${product.name}`)
+      .join('\n')
+    navigator.clipboard.writeText(text).then(
+      () => toast.success('Lista copiada'),
+      () => toast.error('Não foi possível copiar'),
+    )
+  }
+
+  if (lowStock.length === 0) return null
+
+  return (
+    <Panel className="mb-8 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink">
+          <AlertTriangle className="h-5 w-5 text-warning" aria-hidden="true" />
+          Estoque baixo
+        </h2>
+        <Button size="sm" variant="outline" onClick={copyList}>
+          <Copy className="h-4 w-4" aria-hidden="true" />
+          Copiar lista
+        </Button>
+      </div>
+      <ul className="mt-3 divide-y divide-line">
+        {lowStock.map((product) => (
+          <li
+            key={product.id}
+            className="flex items-center justify-between gap-3 py-1.5 text-sm"
+          >
+            <span className="text-ink">{product.name}</span>
+            <span className="font-medium tabular-nums text-ink">
+              {product.amount ?? 0}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  )
+}
 
 function OrderKpiSection() {
   const [orders, setOrders] = useState<Order[] | null>(null)
@@ -176,6 +244,8 @@ export default function AdminHomePage() {
       <AdminHeading title={`Olá, ${firstName}`} description="Escolha por onde começar." />
 
       {isAdmin && <PendingTestimoniesNotice />}
+
+      <LowStockPanel />
 
       <OrderKpiSection />
 
