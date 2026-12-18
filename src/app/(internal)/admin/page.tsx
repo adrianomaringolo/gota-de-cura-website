@@ -2,7 +2,10 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
+import toast from 'react-hot-toast'
+import { Copy } from 'lucide-react'
 import { AdminHeading, StatValue } from '@/components/admin/AdminUI'
+import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Feedback'
 import { useLoggedUser } from '@/lib/hooks'
 import { visibleSections } from '@/lib/admin-nav'
@@ -96,18 +99,29 @@ function StockList({
   empty,
   items,
   tone,
+  onCopy,
 }: {
   title: string
   empty: string
   items: ProductItem[]
   tone: 'danger' | 'warning'
+  /** Shows a "Copiar lista" button next to the title when given. */
+  onCopy?: () => void
 }) {
   return (
     <div className="rounded-xl border border-line bg-surface p-5">
-      <h3 className="flex items-center justify-between font-display text-base font-semibold text-ink">
-        {title}
-        <Badge tone={tone === 'danger' ? 'warning' : 'neutral'}>{items.length}</Badge>
-      </h3>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="flex items-center gap-2 font-display text-base font-semibold text-ink">
+          {title}
+          <Badge tone={tone === 'danger' ? 'warning' : 'neutral'}>{items.length}</Badge>
+        </h3>
+        {onCopy && items.length > 0 && (
+          <Button size="sm" variant="ghost" onClick={onCopy}>
+            <Copy className="h-4 w-4" aria-hidden="true" />
+            Copiar lista
+          </Button>
+        )}
+      </div>
       {items.length === 0 ? (
         <p className="mt-3 text-sm text-ink-soft">{empty}</p>
       ) : (
@@ -151,6 +165,14 @@ function StockSection() {
     }
   }, [products])
 
+  const copyLow = () => {
+    const text = low.map((product) => `- ${product.amount ?? 0} - ${product.name}`).join('\n')
+    navigator.clipboard.writeText(text).then(
+      () => toast.success('Lista copiada'),
+      () => toast.error('Não foi possível copiar'),
+    )
+  }
+
   if (!products) return null
 
   return (
@@ -173,6 +195,7 @@ function StockSection() {
           empty="Nenhum produto com estoque baixo."
           items={low}
           tone="warning"
+          onCopy={copyLow}
         />
       </div>
     </section>
