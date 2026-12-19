@@ -1,6 +1,6 @@
 import { addMonths, isAfter } from 'date-fns'
 import { toDate } from './format'
-import type { CartItem, ProductItem } from './types'
+import type { CartItem, ProductItem, ProductType } from './types'
 
 /** How long a product keeps the "Novo" tag after it is created. */
 export const NEW_PRODUCT_WINDOW_MONTHS = 1
@@ -50,3 +50,9 @@ export const cartLineName = (line: CartItem, locale: string): string => {
     ? `${translated} (${line.variants.join(', ')})`
     : translated
 }
+
+/** Whether a product sits on the given catalogue shelf (by `type`, or by category for line shelves). */
+export const belongsToShelf = (item: ProductItem, shelf: ProductType): boolean =>
+  shelf.mode === 'category'
+    ? item.type === shelf.type || Boolean(item.categories?.includes(shelf.type))
+    : item.type === shelf.type

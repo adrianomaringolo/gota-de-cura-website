@@ -13,9 +13,15 @@ import {
   plainLabel,
   productTypes,
 } from '@/lib/product-types'
+import { getPublicShelves } from '@/lib/public-shelves'
 import { breadcrumbSchema, graph } from '@/lib/seo'
 
 export const dynamicParams = false
+
+// Re-checked now and then so a shelf appears or disappears as products are shown or hidden.
+export const revalidate = 300
+
+const isPublic = async (id: string) => (await getPublicShelves()).some((shelf) => shelf.id === id)
 
 export function generateStaticParams() {
   return productTypes.map((type) => ({ type: type.id }))
@@ -28,7 +34,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, type } = await params
   const shelf = getProductType(type)
-  if (!shelf) return {}
+  if (!shelf || !(await isPublic(type))) return {}
 
   const t = await getTranslations({ locale, namespace: 'shelf' })
   const productType = localizeProductType(shelf, locale)
@@ -60,7 +66,7 @@ export default async function CategoryPage({
   const { locale, type } = await params
   setRequestLocale(locale)
   const shelf = getProductType(type)
-  if (!shelf) notFound()
+  if (!shelf || !(await isPublic(type))) notFound()
 
   const t = await getTranslations('shelf')
   const productType = localizeProductType(shelf, locale)

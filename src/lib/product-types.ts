@@ -184,13 +184,13 @@ export const productTypes: ProductType[] = [
       <p>FOR SPECIFIC TREATMENTS, CONSULT A QUALIFIED PROFESSIONAL.</p>`,
     },
   },
-  /*{
+  {
     id: 'acessorios',
     type: 'Acessórios',
     description: '',
     image: 'acessorios.jpg',
     mode: 'type',
-  },*/
+  },
   {
     id: 'vales',
     type: 'Vales',

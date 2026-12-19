@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { routing } from '@/i18n/routing'
 import { getPostLocales, getPosts } from '@/lib/blog'
 import { localizedPath } from '@/lib/i18n'
-import { productTypes } from '@/lib/product-types'
+import { getPublicShelves } from '@/lib/public-shelves'
 import { SITE, VISITS_OPEN } from '@/lib/site'
 
 type Entry = MetadataRoute.Sitemap[number]
@@ -33,7 +33,10 @@ const entries = (
  * Firestore in the browser, so there is nothing for a crawler to index yet. The
  * shelf pages below are server-rendered and carry the catalogue's real weight.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+// Re-read hourly so shelves enter and leave as products are shown or hidden.
+export const revalidate = 3600
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
   const staticPages: Entry[] = [
@@ -68,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     )
   }
 
-  const categories = productTypes.flatMap((type) =>
+  const categories = (await getPublicShelves()).flatMap((type) =>
     entries(`/${type.id}`, {
       lastModified: now,
       changeFrequency: 'weekly',
