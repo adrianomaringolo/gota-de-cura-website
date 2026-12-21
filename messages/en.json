@@ -629,7 +629,9 @@
     "contactNoticeTitle": "We'll be in touch within 48 hours",
     "contactNotice": "One of the {name} volunteers will contact you within 48 hours to arrange payment and delivery. Your order is only finalized after that conversation.",
     "preferredContact": "Preferred way to be contacted",
-    "pickupHours": "Opening hours"
+    "pickupHours": "Opening hours",
+    "vacationNoticeTitle": "We're on a holiday break",
+    "vacationNotice": "Our team may take a bit longer than usual to handle orders and shipments during this period. Thank you for your understanding!"
   },
   "orderStatus": {
     "notFoundTitle": "Order not found",
@@ -653,5 +655,10 @@
     "coupon": "Coupon {code}",
     "total": "Total",
     "history": "History"
+  },
+  "holidayGreeting": {
+    "title": "Happy holidays!",
+    "body": "The {name} team wishes you and your whole family happy holidays and a wonderful start to the new year, full of light and health! ✨",
+    "close": "Close"
   }
 }

@@ -22,6 +22,38 @@ import { CouponBox } from './CouponBox'
 import { DeliveryStep } from './DeliveryStep'
 import { Stepper } from './Stepper'
 
+function VacationNotice() {
+  const t = useTranslations('checkout')
+  return (
+    <div
+      role="note"
+      className="flex items-start gap-4 rounded-2xl border border-warning/30 bg-warning-tint p-5"
+    >
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-warning text-white">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
+        </svg>
+      </span>
+      <div>
+        <p className="font-semibold text-ink">{t('vacationNoticeTitle')}</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+          {t('vacationNotice')}
+        </p>
+      </div>
+    </div>
+  )
+}
+
 type Step = 'items' | 'contact' | 'delivery' | 'review' | 'saving' | 'done'
 
 const stepIndex: Record<Step, number> = {
@@ -96,6 +128,9 @@ export function CartFlow() {
   if (step === 'done') {
     return (
       <Container className="max-w-2xl pt-32 pb-24 lg:pt-40">
+        <div className="mb-6">
+          <VacationNotice />
+        </div>
         <div className="rounded-2xl border border-line bg-surface p-8 text-center sm:p-12">
           <p className="font-display text-2xl font-semibold text-ink">
             {t('sent')}
@@ -159,6 +194,9 @@ export function CartFlow() {
 
       {step === 'items' && (
         <section className="mt-10">
+          <div className="mb-6">
+            <VacationNotice />
+          </div>
           <CartLines />
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4">

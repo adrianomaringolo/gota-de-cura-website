@@ -629,7 +629,9 @@
     "contactNoticeTitle": "Entraremos em contato em até 48 horas",
     "contactNotice": "Um dos voluntários {name} falará com você em até 48 horas para combinar o pagamento e o envio. Seu pedido só é fechado depois dessa conversa.",
     "preferredContact": "Prefere ser contatado por",
-    "pickupHours": "Horário de funcionamento"
+    "pickupHours": "Horário de funcionamento",
+    "vacationNoticeTitle": "Estamos em período de férias",
+    "vacationNotice": "Nossa equipe pode levar um pouco mais de tempo do que o normal para atender os pedidos e fazer os envios durante esse período. Agradecemos a compreensão!"
   },
   "orderStatus": {
     "notFoundTitle": "Pedido não encontrado",
@@ -653,5 +655,10 @@
     "coupon": "Cupom {code}",
     "total": "Total",
     "history": "Histórico"
+  },
+  "holidayGreeting": {
+    "title": "Boas festas!",
+    "body": "A equipe {name} deseja a você e a toda a sua família boas festas e um ótimo início de ano, cheio de luz e saúde! ✨",
+    "close": "Fechar"
   }
 }
