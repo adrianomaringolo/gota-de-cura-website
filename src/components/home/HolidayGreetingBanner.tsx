@@ -7,11 +7,15 @@ import { SITE } from '@/lib/site'
 /** Bump this to show the greeting again for a new season. */
 const DISMISSED_KEY = 'holiday-greeting-2026-dismissed'
 
+/** The greeting stops showing once the new year has started. */
+const SHOW_UNTIL = new Date(2027, 0, 1)
+
 export function HolidayGreetingBanner() {
   const t = useTranslations('holidayGreeting')
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
+    if (new Date() >= SHOW_UNTIL) return
     try {
       if (!localStorage.getItem(DISMISSED_KEY)) setOpen(true)
     } catch {
