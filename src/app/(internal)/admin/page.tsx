@@ -165,8 +165,8 @@ function StockSection() {
     }
   }, [products])
 
-  const copyLow = () => {
-    const text = low.map((product) => `- ${product.amount ?? 0} - ${product.name}`).join('\n')
+  const copyList = (items: ProductItem[]) => () => {
+    const text = items.map((product) => `- ${product.amount ?? 0} - ${product.name}`).join('\n')
     navigator.clipboard.writeText(text).then(
       () => toast.success('Lista copiada'),
       () => toast.error('Não foi possível copiar'),
@@ -189,13 +189,14 @@ function StockSection() {
           empty="Nenhum produto zerado."
           items={zeroed}
           tone="danger"
+          onCopy={copyList(zeroed)}
         />
         <StockList
           title="Estoque baixo"
           empty="Nenhum produto com estoque baixo."
           items={low}
           tone="warning"
-          onCopy={copyLow}
+          onCopy={copyList(low)}
         />
       </div>
     </section>
