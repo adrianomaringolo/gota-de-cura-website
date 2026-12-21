@@ -5,7 +5,7 @@ import { Catalog } from '@/components/home/Catalog'
 import { ContactBand } from '@/components/home/ContactBand'
 import { DifferentialsBand } from '@/components/home/DifferentialsBand'
 import { Hero } from '@/components/home/Hero'
-import { HolidayGreetingModal } from '@/components/home/HolidayGreetingModal'
+import { HolidayGreetingBanner } from '@/components/home/HolidayGreetingBanner'
 import { ImpactBand } from '@/components/home/ImpactBand'
 import { InstitutionalBand } from '@/components/home/InstitutionalBand'
 import { LaudosBand } from '@/components/home/LaudosBand'
@@ -32,7 +32,7 @@ export default async function HomePage({ params }: Props) {
     <>
       {/* The shop's address and opening hours belong to the homepage only. */}
       <JsonLd schema={graph(storeSchema())} />
-      <HolidayGreetingModal />
+      <HolidayGreetingBanner />
       <Hero />
       <InstitutionalBand />
       <LaunchesBand />
